@@ -1,0 +1,2872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#0d0a1a"/>
+<title>WorkTap — Online Hair & Beauty Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════ DESIGN SYSTEM ═══════ */
+:root {
+  --bg:       #0d0a1a;
+  --bg2:      #130f24;
+  --bg3:      #1c1630;
+  --card:     #1e1838;
+  --card2:    #261f42;
+  --border:   #332b55;
+  --text:     #f0eaff;
+  --muted:    #8b7faa;
+  --dim:      #4a3d6a;
+  --pink:     #f472b6;
+  --pink2:    #ec4899;
+  --pink3:    #be185d;
+  --rose:     #fb7185;
+  --purple:   #a78bfa;
+  --purple2:  #7c3aed;
+  --purple3:  #5b21b6;
+  --gold:     #fbbf24;
+  --gold2:    #f59e0b;
+  --teal:     #2dd4bf;
+  --green:    #34d399;
+  --red:      #f87171;
+  --blue:     #60a5fa;
+  --r:        16px;
+  --r2:       10px;
+  --r3:       24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body{font-family:'Sora',sans-serif;}
+#root{max-width:460px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 120px rgba(167,139,250,.06);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* ═══════ TYPOGRAPHY ═══════ */
+.display{font-family:'Clash Display',sans-serif;}
+
+/* ═══════ LAYOUT ═══════ */
+.screen{min-height:100vh;display:flex;flex-direction:column;}
+.page{flex:1;overflow-y:auto;padding-bottom:80px;}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:32px 24px;text-align:center;}
+.sticky-hdr{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:1px solid var(--border);}
+
+/* ═══════ BACKGROUNDS ═══════ */
+.bg-hero{background:linear-gradient(145deg,#1a0a2e 0%,#0d0a1a 40%,#0a1628 100%);}
+.bg-glow{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(167,139,250,.15) 0%,transparent 70%),var(--bg);}
+
+/* ═══════ BUTTONS ═══════ */
+.btn{border:none;border-radius:var(--r2);padding:13px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;transition:all .18s;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;}
+.btn:active{transform:scale(.96);}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.08);opacity:0;transition:opacity .15s;}
+.btn:hover::after{opacity:1;}
+.btn-primary{background:linear-gradient(135deg,var(--purple3),var(--purple2),var(--purple));color:#fff;box-shadow:0 4px 20px rgba(124,58,237,.4);}
+.btn-pink{background:linear-gradient(135deg,var(--pink3),var(--pink2),var(--pink));color:#fff;box-shadow:0 4px 20px rgba(236,72,153,.35);}
+.btn-gold{background:linear-gradient(135deg,#d97706,var(--gold2),var(--gold));color:#1a0a2e;box-shadow:0 4px 20px rgba(251,191,36,.3);}
+.btn-teal{background:linear-gradient(135deg,#0d9488,var(--teal));color:#fff;}
+.btn-ghost{background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.25);}
+.btn-ghost-pink{background:rgba(244,114,182,.1);color:var(--pink);border:1px solid rgba(244,114,182,.25);}
+.btn-outline{background:transparent;border:1.5px solid var(--purple);color:var(--purple);}
+.btn-danger{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.25);}
+.btn-success{background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.25);}
+.btn-full{width:100%;}
+.btn-sm{padding:8px 14px;font-size:12px;border-radius:8px;}
+.btn-lg{padding:16px 28px;font-size:16px;border-radius:var(--r);}
+
+/* ═══════ INPUTS ═══════ */
+.field{margin-bottom:16px;}
+.field-label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.8px;}
+.field-wrap{position:relative;}
+.field-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none;z-index:1;}
+.field-icon-r{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;user-select:none;}
+.inp{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r2);padding:13px 14px;font-size:14px;font-family:'Sora',sans-serif;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s;}
+.inp:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.15);}
+.inp.has-icon{padding-left:44px;}
+.inp.has-icon-r{padding-right:44px;}
+select.inp{cursor:pointer;-webkit-appearance:none;}
+textarea.inp{resize:none;min-height:90px;padding-top:13px;}
+
+/* ═══════ CARDS ═══════ */
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--border);}
+.card2{background:var(--card2);border-radius:var(--r);border:1px solid var(--border);}
+.card-glow{box-shadow:0 0 30px rgba(167,139,250,.1);}
+.card-pink{background:rgba(244,114,182,.08);border-color:rgba(244,114,182,.25);}
+.card-gold{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.25);}
+.card-green{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.25);}
+.card-red{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.25);}
+.card-teal{background:rgba(45,212,191,.08);border-color:rgba(45,212,191,.25);}
+
+/* ═══════ BADGES ═══════ */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap;}
+.badge-pink{background:rgba(244,114,182,.15);color:var(--pink);border:1px solid rgba(244,114,182,.3);}
+.badge-purple{background:rgba(167,139,250,.15);color:var(--purple);border:1px solid rgba(167,139,250,.3);}
+.badge-gold{background:rgba(251,191,36,.15);color:var(--gold);border:1px solid rgba(251,191,36,.3);}
+.badge-green{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3);}
+.badge-red{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3);}
+.badge-teal{background:rgba(45,212,191,.15);color:var(--teal);border:1px solid rgba(45,212,191,.3);}
+.badge-blue{background:rgba(96,165,250,.15);color:var(--blue);border:1px solid rgba(96,165,250,.3);}
+
+/* ═══════ CHIPS ═══════ */
+.chip{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--bg3);color:var(--muted);transition:all .15s;white-space:nowrap;display:inline-block;}
+.chip:hover{border-color:var(--purple);color:var(--purple);}
+.chip.on{background:var(--purple2);border-color:var(--purple2);color:#fff;}
+.chip.on-pink{background:var(--pink2);border-color:var(--pink2);color:#fff;}
+
+/* ═══════ NAV ═══════ */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:rgba(19,15,36,.95);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;padding:10px 0 max(14px,env(safe-area-inset-bottom));z-index:50;box-shadow:0 -8px 32px rgba(0,0,0,.5);}
+.nav-btn{flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:var(--muted);font-family:'Sora',sans-serif;transition:color .15s;}
+.nav-btn.on{color:var(--pink);}
+.nav-btn .ni{font-size:20px;}
+.nav-btn .nl{font-size:9px;font-weight:700;letter-spacing:.3px;}
+.nav-dot{width:4px;height:4px;border-radius:50%;background:var(--pink);margin-top:1px;}
+
+/* ═══════ DIVIDER ═══════ */
+.div{height:1px;background:var(--border);margin:12px 0;}
+
+/* ═══════ SPINNER ═══════ */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:22px;height:22px;border:2.5px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;flex-shrink:0;}
+.spinner-pink{border-top-color:var(--pink);}
+.spinner-gold{border-top-color:var(--gold);}
+
+/* ═══════ ANIMATIONS ═══════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.fu{animation:fadeUp .3s ease forwards;}
+.fi{animation:fadeIn .25s ease forwards;}
+.pulse{animation:pulse 2s ease infinite;}
+
+/* ═══════ TOAST ═══════ */
+#toast-wrap{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:90%;max-width:360px;}
+.toast{padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;font-family:'Sora',sans-serif;backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,.5);opacity:0;transform:translateY(-10px);transition:all .3s;pointer-events:auto;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast-success{background:rgba(52,211,153,.9);color:#0d1a14;}
+.toast-error{background:rgba(248,113,113,.9);color:#1a0a0a;}
+.toast-info{background:rgba(167,139,250,.9);color:#0d0a1a;}
+.toast-warn{background:rgba(251,191,36,.9);color:#1a0a00;}
+
+/* ═══════ MODAL ═══════ */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:100;display:none;align-items:flex-end;justify-content:center;}
+.modal-bg.open{display:flex;animation:fadeIn .2s ease;}
+.modal{background:var(--bg2);border-radius:24px 24px 0 0;border:1px solid var(--border);padding:24px 20px 40px;width:100%;max-width:460px;max-height:85vh;overflow-y:auto;animation:fadeUp .25s ease;}
+.modal-handle{width:40px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 20px;}
+
+/* ═══════ AVATAR ═══════ */
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;color:#fff;font-family:'Clash Display',sans-serif;}
+
+/* ═══════ CHAT ═══════ */
+.bubble{max-width:78%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.55;}
+.bubble-me{background:linear-gradient(135deg,var(--purple3),var(--purple2));color:#fff;border-bottom-right-radius:4px;margin-left:auto;}
+.bubble-them{background:var(--card2);color:var(--text);border-bottom-left-radius:4px;}
+
+/* ═══════ PRICE TAG ═══════ */
+.price-tag{background:linear-gradient(135deg,#d97706,var(--gold));color:#1a0a2e;font-weight:800;border-radius:20px;padding:3px 12px;font-size:12px;display:inline-block;}
+
+/* ═══════ CHECKLIST ═══════ */
+.chk-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--r2);cursor:pointer;transition:all .15s;margin-bottom:8px;}
+.chk-row.on{background:rgba(167,139,250,.12);border-color:var(--purple);}
+.chk-box{width:20px;height:20px;border-radius:6px;border:2px solid var(--dim);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .15s;}
+.chk-row.on .chk-box{background:var(--purple2);border-color:var(--purple2);color:#fff;}
+
+/* ═══════ PROGRESS BAR ═══════ */
+.prog-bar{height:4px;background:var(--border);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--purple2),var(--pink));transition:width .3s;}
+
+/* ═══════ STATUS COLORS ═══════ */
+.status-pending{color:var(--gold);}
+.status-confirmed{color:var(--teal);}
+.status-inprogress{color:var(--blue);}
+.status-completed{color:var(--green);}
+.status-cancelled{color:var(--red);}
+.status-dispute{color:var(--rose);}
+
+/* ═══════ SECTION TITLE ═══════ */
+.sec-ttl{font-size:13px;font-weight:800;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.sec-sub{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6;}
+
+/* ═══════ TOTAL BAR ═══════ */
+.total-bar{position:sticky;bottom:0;background:rgba(19,15,36,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10;}
+
+/* ═══════ ROLE TOGGLE ═══════ */
+.role-toggle{display:flex;background:var(--bg3);border-radius:12px;padding:4px;gap:4px;}
+.role-opt{flex:1;padding:10px;text-align:center;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--muted);}
+.role-opt.on{background:linear-gradient(135deg,var(--purple3),var(--purple2));color:#fff;box-shadow:0 2px 10px rgba(124,58,237,.4);}
+
+/* ═══════ STAR RATING ═══════ */
+.stars{display:flex;gap:4px;}
+.star{font-size:20px;cursor:pointer;transition:transform .1s;}
+.star:hover{transform:scale(1.2);}
+
+/* ═══════ AVAILABILITY DOT ═══════ */
+.avail-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.avail-on{background:var(--green);box-shadow:0 0 6px rgba(52,211,153,.6);}
+.avail-off{background:var(--red);}
+
+/* RESPONSIVE */
+@media(max-width:380px){:root{font-size:14px;}}
+@media(min-width:461px){body{background:#050310;}}
+</style>
+</head>
+<body>
+<div id="toast-wrap"></div>
+<div id="root"></div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="modal-dispute">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 style="font-family:'Clash Display',sans-serif;font-size:20px;margin-bottom:6px;">⚖️ Raise a Dispute</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Describe your issue clearly. Admin will review within 24hrs.</p>
+    <div class="field">
+      <label class="field-label">Booking Reference</label>
+      <input class="inp" id="disp-booking" readonly/>
+    </div>
+    <div class="field">
+      <label class="field-label">Issue Category</label>
+      <select class="inp" id="disp-cat"></select>
+    </div>
+    <div class="field">
+      <label class="field-label">Describe the Issue</label>
+      <textarea class="inp" id="disp-desc" placeholder="What happened? Be as specific as possible…"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost btn-full" onclick="closeModal('modal-dispute')">Cancel</button>
+      <button class="btn btn-pink btn-full" onclick="submitDispute()">Submit Dispute</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-reschedule">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 style="font-family:'Clash Display',sans-serif;font-size:20px;margin-bottom:6px;">📅 Change Date / Time</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">You can reschedule up to 24 hours before your appointment.</p>
+    <div class="field">
+      <label class="field-label">New Date</label>
+      <input class="inp" type="date" id="resched-date"/>
+    </div>
+    <div class="field">
+      <label class="field-label">New Time</label>
+      <input class="inp" type="time" id="resched-time"/>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost btn-full" onclick="closeModal('modal-reschedule')">Cancel</button>
+      <button class="btn btn-primary btn-full" onclick="submitReschedule()">Confirm Change</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-late">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 style="font-family:'Clash Display',sans-serif;font-size:20px;margin-bottom:6px;">⏰ Running Late</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Let your client know how late you'll be.</p>
+    <div class="field">
+      <label class="field-label">Delay Duration</label>
+      <select class="inp" id="late-duration">
+        <option>5 minutes</option><option>10 minutes</option><option>15 minutes</option>
+        <option>20 minutes</option><option>30 minutes</option><option>45 minutes</option>
+        <option>1 hour</option><option>2 hours</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label">Reason (optional)</label>
+      <input class="inp" id="late-reason" placeholder="e.g. Traffic on Mombasa Road…"/>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="sendLateAlert()">Send Alert to Client</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-cancel">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 style="font-family:'Clash Display',sans-serif;font-size:20px;margin-bottom:6px;">❌ Cancel Booking</h3>
+    <div class="card card-gold" style="padding:14px;margin-bottom:16px;">
+      <p style="font-size:13px;color:var(--gold);font-weight:700;margin-bottom:4px;">💰 Refund Policy</p>
+      <p style="font-size:12px;color:var(--muted);line-height:1.6;">Cancel <strong style="color:var(--text);">24+ hours before</strong> → <strong style="color:var(--green);">50% refund</strong><br>Cancel <strong style="color:var(--text);">less than 24 hours</strong> → No refund</p>
+    </div>
+    <div class="field">
+      <label class="field-label">Reason for Cancellation</label>
+      <textarea class="inp" id="cancel-reason" placeholder="Why are you cancelling?"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost btn-full" onclick="closeModal('modal-cancel')">Keep Booking</button>
+      <button class="btn btn-danger btn-full" onclick="submitCancel()">Yes, Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-admin-service">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 style="font-family:'Clash Display',sans-serif;font-size:20px;margin-bottom:18px;">➕ Add Service</h3>
+    <div class="field">
+      <label class="field-label">Category</label>
+      <select class="inp" id="svc-cat" onchange="renderCategoryOptions()">
+        <option>Hair — Adults</option>
+        <option>Hair — Kids</option>
+        <option>Nails</option>
+        <option>Manicure & Pedicure</option>
+        <option>Makeup</option>
+        <option>Skincare</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label">Service Name</label>
+      <input class="inp" id="svc-name" placeholder="e.g. Knotless Braids"/>
+    </div>
+    <div class="field">
+      <label class="field-label">Base Price (KES)</label>
+      <input class="inp" type="number" id="svc-price" placeholder="e.g. 2500"/>
+    </div>
+    <div class="field">
+      <label class="field-label">Description</label>
+      <input class="inp" id="svc-desc" placeholder="Brief description…"/>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost btn-full" onclick="closeModal('modal-admin-service')">Cancel</button>
+      <button class="btn btn-primary btn-full" onclick="addService()">Add Service</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-pay-worker">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 style="font-family:'Clash Display',sans-serif;font-size:20px;margin-bottom:18px;">💸 Pay Worker</h3>
+    <div class="card" style="padding:16px;margin-bottom:16px;" id="pay-worker-info"></div>
+    <div class="field">
+      <label class="field-label">Amount (KES)</label>
+      <input class="inp" type="number" id="pay-amount" placeholder="Amount to pay…"/>
+    </div>
+    <div class="field">
+      <label class="field-label">Payment Method</label>
+      <select class="inp" id="pay-method">
+        <option>M-Pesa</option><option>Cash</option><option>Bank Transfer</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label">Note (optional)</label>
+      <input class="inp" id="pay-note" placeholder="e.g. For booking BK123…"/>
+    </div>
+    <button class="btn btn-gold btn-full" onclick="processWorkerPay()">Confirm Payment</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════════════
+// CONSTANTS
+// ═══════════════════════════════════════════════════
+const ADMIN_PHONE = '0720222535';
+const ADMIN_ID    = '30869440';
+const TILL        = '5355373';
+const TILL_NAME   = 'Maureen Njue';
+
+// ═══════════════════════════════════════════════════
+// LOCAL DB (localStorage)
+// ═══════════════════════════════════════════════════
+const DB = {
+  get users()    { return JSON.parse(localStorage.getItem('wt_users')    || '[]'); },
+  get bookings() { return JSON.parse(localStorage.getItem('wt_bookings') || '[]'); },
+  get services() { return JSON.parse(localStorage.getItem('wt_services') || JSON.stringify(DEFAULT_SERVICES())); },
+  get messages() { return JSON.parse(localStorage.getItem('wt_messages') || '[]'); },
+  get disputes() { return JSON.parse(localStorage.getItem('wt_disputes') || '[]'); },
+  get payments() { return JSON.parse(localStorage.getItem('wt_payments') || '[]'); },
+
+  saveUsers(v)    { localStorage.setItem('wt_users',    JSON.stringify(v)); },
+  saveBookings(v) { localStorage.setItem('wt_bookings', JSON.stringify(v)); },
+  saveServices(v) { localStorage.setItem('wt_services', JSON.stringify(v)); },
+  saveMessages(v) { localStorage.setItem('wt_messages', JSON.stringify(v)); },
+  saveDisputes(v) { localStorage.setItem('wt_disputes', JSON.stringify(v)); },
+  savePayments(v) { localStorage.setItem('wt_payments', JSON.stringify(v)); },
+};
+
+function DEFAULT_SERVICES() {
+  return [
+    // Hair Adults
+    {id:'s1', cat:'Hair — Adults', name:'Knotless Braids',       price:3000, desc:'Lightweight knotless box braids'},
+    {id:'s2', cat:'Hair — Adults', name:'Box Braids',            price:2500, desc:'Classic box braids'},
+    {id:'s3', cat:'Hair — Adults', name:'Passion Twists',        price:3500, desc:'Wavy passion twists'},
+    {id:'s4', cat:'Hair — Adults', name:'Senegalese Twists',     price:3000, desc:'Rope twists'},
+    {id:'s5', cat:'Hair — Adults', name:'Cornrows (Design)',     price:2000, desc:'Creative cornrow designs'},
+    {id:'s6', cat:'Hair — Adults', name:'Cornrows (Simple)',     price:1500, desc:'Straight back cornrows'},
+    {id:'s7', cat:'Hair — Adults', name:'Fulani Braids',         price:2500, desc:'Cornrows with hanging braids'},
+    {id:'s8', cat:'Hair — Adults', name:'Goddess Braids',        price:3500, desc:'Large chunky goddess braids'},
+    {id:'s9', cat:'Hair — Adults', name:'Weave Install',         price:3500, desc:'Sew-in weave installation'},
+    {id:'s10',cat:'Hair — Adults', name:'Wig Install',           price:2500, desc:'Wig fitting and styling'},
+    {id:'s11',cat:'Hair — Adults', name:'Wig Lines',             price:3000, desc:'Natural wig lines laid'},
+    {id:'s12',cat:'Hair — Adults', name:'Relaxer',               price:2500, desc:'Chemical relaxer'},
+    {id:'s13',cat:'Hair — Adults', name:'Keratin Treatment',     price:5500, desc:'Smoothing keratin'},
+    {id:'s14',cat:'Hair — Adults', name:'Wash & Blow Dry',       price:1200, desc:'Shampoo, condition, blow dry'},
+    {id:'s15',cat:'Hair — Adults', name:'Pussycat',              price:1500, desc:'Classic pussycat style'},
+    {id:'s16',cat:'Hair — Adults', name:'Undo Hair',             price:800,  desc:'Carefully remove existing style'},
+    {id:'s17',cat:'Hair — Adults', name:'Locs Maintenance',      price:3000, desc:'Retwist and clean locs'},
+    {id:'s18',cat:'Hair — Adults', name:'Hair Colour',           price:4000, desc:'Full colour treatment'},
+    {id:'s19',cat:'Hair — Adults', name:'Marley Twists',         price:2800, desc:'Natural Marley twists'},
+    {id:'s20',cat:'Hair — Adults', name:'Pushback Lines',        price:1200, desc:'Neat pushback with lines'},
+    // Hair Kids
+    {id:'s21',cat:'Hair — Kids',   name:'Pussycat',              price:600,  desc:'Classic pussycat'},
+    {id:'s22',cat:'Hair — Kids',   name:'Ponytails',             price:500,  desc:'Neat ponytails'},
+    {id:'s23',cat:'Hair — Kids',   name:'Barbie Style',          price:800,  desc:'Barbie-inspired braids'},
+    {id:'s24',cat:'Hair — Kids',   name:'Cornrows (Simple)',     price:700,  desc:'Straight back cornrows'},
+    {id:'s25',cat:'Hair — Kids',   name:'Cornrows (Design)',     price:1000, desc:'Cornrows with patterns'},
+    {id:'s26',cat:'Hair — Kids',   name:'Pushback (School)',     price:500,  desc:'Simple neat pushback'},
+    {id:'s27',cat:'Hair — Kids',   name:'Rainbow Braids',        price:1500, desc:'Multi-color braids'},
+    {id:'s28',cat:'Hair — Kids',   name:'Knotless (Kids)',       price:1500, desc:'Knotless box braids for kids'},
+    {id:'s29',cat:'Hair — Kids',   name:'Flat Twists',           price:700,  desc:'Two-strand flat twists'},
+    {id:'s30',cat:'Hair — Kids',   name:'Boy Fade',              price:700,  desc:'Fade for boys'},
+    {id:'s31',cat:'Hair — Kids',   name:'Boy Haircut',           price:500,  desc:'Clean boy haircut'},
+    {id:'s32',cat:'Hair — Kids',   name:'Bantu Knots',           price:800,  desc:'Traditional Bantu knots'},
+    {id:'s33',cat:'Hair — Kids',   name:'Fulani Braids (Kids)',  price:1200, desc:'Cornrows with beads'},
+    {id:'s34',cat:'Hair — Kids',   name:'Wash & Blow Dry',       price:500,  desc:'Shampoo and blow dry'},
+    // Nails
+    {id:'s35',cat:'Nails',         name:'Simple Gel',            price:1200, desc:'One colour gel polish'},
+    {id:'s36',cat:'Nails',         name:'Gel Ombre',             price:1500, desc:'Two-tone gradient'},
+    {id:'s37',cat:'Nails',         name:'Gel with Design',       price:1800, desc:'Gel + nail art'},
+    {id:'s38',cat:'Nails',         name:'Chrome/Mirror Gel',     price:2000, desc:'Chrome powder effect'},
+    {id:'s39',cat:'Nails',         name:'Builder Gel (Clear)',   price:2000, desc:'Overlay on natural nail'},
+    {id:'s40',cat:'Nails',         name:'Builder Gel (Colour)',  price:2200, desc:'Coloured builder gel'},
+    {id:'s41',cat:'Nails',         name:'Acrylic Full Set',      price:3000, desc:'Full set natural tips'},
+    {id:'s42',cat:'Nails',         name:'Acrylic + Design',      price:3500, desc:'Full set with nail art'},
+    {id:'s43',cat:'Nails',         name:'Acrylic Infill',        price:2000, desc:'Infill existing acrylics'},
+    {id:'s44',cat:'Nails',         name:'Stiletto Shape',        price:500,  desc:'Pointed stiletto add-on'},
+    {id:'s45',cat:'Nails',         name:'Coffin Shape',          price:500,  desc:'Coffin/Ballerina add-on'},
+    {id:'s46',cat:'Nails',         name:'Unicorn Nails',         price:600,  desc:'Fantasy shape add-on'},
+    {id:'s47',cat:'Nails',         name:'Nail Extensions',       price:2500, desc:'Length extensions'},
+    {id:'s48',cat:'Nails',         name:'Nail Removal',          price:500,  desc:'Safe removal of existing'},
+    {id:'s49',cat:'Nails',         name:'Rhinestones',           price:400,  desc:'Crystal stones'},
+    // Mani & Pedi
+    {id:'s50',cat:'Manicure & Pedicure',name:'Classic Manicure',  price:800,  desc:'Soak, shape, cuticles, polish'},
+    {id:'s51',cat:'Manicure & Pedicure',name:'Spa Manicure',      price:1200, desc:'Soak, scrub, mask, polish'},
+    {id:'s52',cat:'Manicure & Pedicure',name:'Classic Pedicure',  price:1000, desc:'Soak, scrub, shape, polish'},
+    {id:'s53',cat:'Manicure & Pedicure',name:'Spa Pedicure',      price:1500, desc:'Full spa foot treatment'},
+    {id:'s54',cat:'Manicure & Pedicure',name:'Mani + Pedi Combo', price:1600, desc:'Both at combo price'},
+    {id:'s55',cat:'Manicure & Pedicure',name:'Spa Combo',         price:2200, desc:'Full spa hands and feet'},
+    {id:'s56',cat:'Manicure & Pedicure',name:'Paraffin Wax',      price:500,  desc:'Moisturising paraffin'},
+    // Makeup
+    {id:'s57',cat:'Makeup',        name:'Daily Makeup',           price:2500, desc:'Natural everyday look'},
+    {id:'s58',cat:'Makeup',        name:'Event Makeup',           price:4500, desc:'Glam for events'},
+    {id:'s59',cat:'Makeup',        name:'Bridal Makeup',          price:7500, desc:'Full bridal glam'},
+    {id:'s60',cat:'Makeup',        name:'Lash Extensions',        price:3500, desc:'Semi-permanent lashes'},
+    {id:'s61',cat:'Makeup',        name:'Brow Threading',         price:700,  desc:'Precision brow shaping'},
+    {id:'s62',cat:'Makeup',        name:'Brow Tinting',           price:900,  desc:'Tint and define brows'},
+    // Skincare
+    {id:'s63',cat:'Skincare',      name:'Basic Facial',           price:1800, desc:'Deep cleanse & rejuvenation'},
+    {id:'s64',cat:'Skincare',      name:'Advanced Facial',        price:3500, desc:'Advanced skin treatment'},
+    {id:'s65',cat:'Skincare',      name:'Acne Treatment',         price:2500, desc:'Targeted acne care'},
+    {id:'s66',cat:'Skincare',      name:'Skin Brightening',       price:3000, desc:'Even tone & glow'},
+  ];
+}
+
+// ═══════════════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════════════
+let APP = {
+  screen: 'splash',
+  user: null,
+  // booking draft
+  draft: { services:[], date:'', time:'', address:'', notes:'', transport:'near' },
+  // active booking for dispute/cancel
+  activeBookingId: null,
+  // chat state
+  chatWith: null,   // {id, name, role}
+  // nav tab
+  tab: 'home',
+  // worker tab
+  workerTab: 'available',
+  // admin tab
+  adminTab: 'bookings',
+};
+
+// ═══════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════
+function uid() { return 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2,6); }
+function fmt(n) { return Number(n||0).toLocaleString(); }
+function go(screen, opts={}) { Object.assign(APP, opts, {screen}); render(); }
+function setTab(t) { APP.tab = t; render(); }
+function isoNow() { return new Date().toISOString(); }
+function timeAgo(iso) {
+  const d = new Date(iso), now = new Date();
+  const diff = Math.floor((now-d)/1000);
+  if(diff<60) return 'just now';
+  if(diff<3600) return Math.floor(diff/60)+'m ago';
+  if(diff<86400) return Math.floor(diff/3600)+'h ago';
+  return Math.floor(diff/86400)+'d ago';
+}
+function initials(name) {
+  return (name||'?').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+}
+function avatarColor(name) {
+  const colors = ['#7c3aed','#ec4899','#0d9488','#d97706','#3b82f6','#be185d'];
+  return colors[(name||'').charCodeAt(0) % colors.length];
+}
+function statusBadge(status) {
+  const map = {
+    'Pending':     ['badge-gold',   '⏳ Pending'],
+    'Confirmed':   ['badge-teal',   '✓ Confirmed'],
+    'In Progress': ['badge-blue',   '🔄 In Progress'],
+    'Completed':   ['badge-green',  '✅ Completed'],
+    'Cancelled':   ['badge-red',    '❌ Cancelled'],
+    'Dispute':     ['badge-red',    '⚠️ Dispute'],
+  };
+  const [cls, label] = map[status] || ['badge-purple', status];
+  return `<span class="badge ${cls}">${label}</span>`;
+}
+
+// ═══════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════
+function toast(msg, type='info') {
+  const wrap = document.getElementById('toast-wrap');
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.textContent = msg;
+  wrap.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 350); }, 3000);
+}
+
+// ═══════════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ═══════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════
+async function doRegister() {
+  const name  = v('reg-name').trim();
+  const phone = v('reg-phone').trim().replace(/\s/g,'');
+  const id    = v('reg-id').trim();
+  const nat   = v('reg-nat');
+  const gender= v('reg-gender');
+  const role  = APP._regRole || 'Client';
+
+  if(!name)  { toast('Enter your full name','error'); return; }
+  if(!phone) { toast('Enter your phone number','error'); return; }
+  if(!id)    { toast('Enter your ID/Passport number','error'); return; }
+
+  setLoading('reg-btn', true);
+  await wait(1200);
+
+  const users = DB.users;
+  if(users.find(u=>u.phone===phone)) {
+    toast('This phone is already registered','error');
+    setLoading('reg-btn', false); return;
+  }
+
+  const user = { id:uid(), name, phone, idNumber:id, nationality:nat, gender, role, isAvailable: role==='Worker'?true:null, skills:[], joinDate:isoNow() };
+  users.push(user);
+  DB.saveUsers(users);
+  toast('Registration successful! 🎉','success');
+  await wait(600);
+  setLoading('reg-btn', false);
+  go('login');
+}
+
+async function doLogin() {
+  const phone = v('log-phone').trim().replace(/\s/g,'');
+  const id    = v('log-id').trim();
+
+  if(!phone||!id) { toast('Enter phone and ID number','error'); return; }
+
+  // Admin login
+  if(phone===ADMIN_PHONE && id===ADMIN_ID) {
+    setLoading('log-btn', true);
+    await wait(1000);
+    APP.user = { id:'admin', name:'Maureen Njue', phone:ADMIN_PHONE, role:'Admin' };
+    setLoading('log-btn', false);
+    toast('Welcome back, Admin! 👑','success');
+    go('admin_home');
+    return;
+  }
+
+  const users = DB.users;
+  const user  = users.find(u=>u.phone===phone && u.idNumber===id);
+  if(!user) { toast('Invalid phone or ID number','error'); return; }
+
+  setLoading('log-btn', true);
+  await wait(900);
+  APP.user = user;
+  setLoading('log-btn', false);
+  toast(`Welcome, ${user.name.split(' ')[0]}! ✨`,'success');
+  if(user.role==='Worker') go('worker_home');
+  else go('client_home');
+}
+
+function v(id) { return (document.getElementById(id)||{}).value || ''; }
+function setLoading(id, on) {
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.disabled = on;
+  if(on) { el.dataset.orig = el.innerHTML; el.innerHTML = '<div class="spinner"></div>'; }
+  else   { el.innerHTML = el.dataset.orig || el.innerHTML; }
+}
+function wait(ms) { return new Promise(r=>setTimeout(r,ms)); }
+
+// ═══════════════════════════════════════════════════
+// BOOKING
+// ═══════════════════════════════════════════════════
+function toggleDraftService(svc) {
+  const idx = APP.draft.services.findIndex(s=>s.id===svc.id);
+  if(idx>=0) APP.draft.services.splice(idx,1);
+  else       APP.draft.services.push(svc);
+  render();
+}
+function toggleService(svc) {
+  const idx = APP.draft.services.findIndex(s=>s.id===svc.id);
+  if(idx>=0) APP.draft.services.splice(idx,1);
+  else       APP.draft.services.push(svc);
+  render();
+}
+
+function draftTotal() {
+  const svcTotal = APP.draft.services.reduce((a,s)=>a+s.price,0);
+  const tr = {near:300, mid:600, far:1200}[APP.draft.transport] || 0;
+  return svcTotal + tr;
+}
+function submitBooking() {
+  if(!APP.draft.services.length) { toast('Select at least one service','warn'); return; }
+  if(!APP.draft.date)   { toast('Select a date','warn'); return; }
+  if(!APP.draft.address){ toast('Enter your address','warn'); return; }
+
+  // BK + today's date (DDMM) + booked date (DDMM) e.g. BK15041804
+  const today     = new Date();
+  const bookedDate= new Date(APP.draft.date);
+  const pad       = n => String(n).padStart(2,'0');
+  const todayStr  = pad(today.getDate()) + pad(today.getMonth()+1);
+  const bookedStr = pad(bookedDate.getDate()) + pad(bookedDate.getMonth()+1);
+  const bkId      = 'BK' + todayStr + bookedStr;
+
+  const bk = {
+    id:          bkId,
+    clientId:    APP.user.id,
+    clientName:  APP.user.name,
+    clientPhone: APP.user.phone,
+    services:    APP.draft.services,
+    total:       draftTotal(),
+    date:        APP.draft.date,
+    time:        APP.draft.time,
+    address:     APP.draft.address,
+    notes:       APP.draft.notes,
+    transport:   APP.draft.transport,
+    status:      'Pending',
+    paymentStatus:'Pending Payment',
+    workerId:    null,
+    workerName:  null,
+    workerPhone: null,
+    createdAt:   isoNow(),
+    updatedAt:   isoNow(),
+  };
+  const bookings = DB.bookings;
+  bookings.push(bk);
+  DB.saveBookings(bookings);
+  APP.draft = { services:[], date:'', time:'', address:'', notes:'', transport:'near' };
+  toast('Booking submitted! 🎉','success');
+  go('client_bookings');
+}
+
+// ═══════════════════════════════════════════════════
+// DISPUTE / CANCEL / RESCHEDULE
+// ═══════════════════════════════════════════════════
+function openDispute(bookingId) {
+  APP.activeBookingId = bookingId;
+  const el = document.getElementById('disp-booking');
+  if(el) el.value = bookingId;
+
+  // Different categories per role — no payment disputes
+  const clientCats = [
+    'Worker did not show up',
+    'Poor quality of service',
+    'Wrong service delivered',
+    'Worker was unprofessional',
+    'Worker arrived very late',
+    'Service took too long',
+    'Other',
+  ];
+  const workerCats = [
+    'Client was not at location',
+    'Client was rude or abusive',
+    'Client changed service after booking',
+    'Location was unsafe',
+    'Client requested out-of-scope work',
+    'Other',
+  ];
+  const cats = APP.user?.role === 'Worker' ? workerCats : clientCats;
+  const sel = document.getElementById('disp-cat');
+  if(sel) sel.innerHTML = cats.map(c=>`<option>${c}</option>`).join('');
+
+  openModal('modal-dispute');
+}
+function submitDispute() {
+  const cat  = v('disp-cat');
+  const desc = v('disp-desc').trim();
+  if(!desc) { toast('Describe the issue','warn'); return; }
+  const disputes = DB.disputes;
+  disputes.push({ id:uid(), bookingId:APP.activeBookingId, raisedBy:APP.user.id, raisedByName:APP.user.name, raisedByRole:APP.user.role, category:cat, description:desc, status:'Open', createdAt:isoNow() });
+  DB.saveDisputes(disputes);
+  // Update booking status
+  const bks = DB.bookings.map(b=>b.id===APP.activeBookingId?{...b,status:'Dispute',updatedAt:isoNow()}:b);
+  DB.saveBookings(bks);
+  closeModal('modal-dispute');
+  toast('Dispute submitted. Admin will review within 24hrs.','info');
+  render();
+}
+function openReschedule(bookingId) {
+  APP.activeBookingId = bookingId;
+  openModal('modal-reschedule');
+}
+function submitReschedule() {
+  const date = v('resched-date');
+  const time = v('resched-time');
+  if(!date) { toast('Select a date','warn'); return; }
+  const bks = DB.bookings.map(b=>b.id===APP.activeBookingId?{...b,date,time,updatedAt:isoNow()}:b);
+  DB.saveBookings(bks);
+  closeModal('modal-reschedule');
+  toast('Booking rescheduled ✓','success');
+  render();
+}
+function openCancel(bookingId) {
+  APP.activeBookingId = bookingId;
+  openModal('modal-cancel');
+}
+function submitCancel() {
+  const reason = v('cancel-reason').trim();
+  const bks = DB.bookings.map(b=>b.id===APP.activeBookingId?{...b,status:'Cancelled',cancelReason:reason,updatedAt:isoNow()}:b);
+  DB.saveBookings(bks);
+  closeModal('modal-cancel');
+  toast('Booking cancelled. 50% refund will be processed if eligible.','info');
+  render();
+}
+
+// ═══════════════════════════════════════════════════
+// WORKER ACTIONS
+// ═══════════════════════════════════════════════════
+function toggleAvailability() {
+  const users = DB.users;
+  const me = users.find(u=>u.id===APP.user.id);
+  if(!me) return;
+  me.isAvailable = !me.isAvailable;
+  DB.saveUsers(users);
+  APP.user.isAvailable = me.isAvailable;
+  toast(me.isAvailable ? '✅ You are now Available' : '🔴 You are now Unavailable', me.isAvailable?'success':'warn');
+  render();
+}
+function grabBooking(bookingId) {
+  const bks = DB.bookings;
+  const bk  = bks.find(b=>b.id===bookingId);
+  if(!bk || bk.status!=='Open') { toast('This job is no longer available','error'); render(); return; }
+  if(bk.workerId){ toast('Already taken by another worker','error'); render(); return; }
+  if(bks.find(b=>b.workerId===APP.user.id && b.status==='In Progress')) {
+    toast('Finish your current job before grabbing another','warn'); return;
+  }
+  const updated = bks.map(b=>b.id===bookingId?{...b,workerId:APP.user.id,workerName:APP.user.name,workerPhone:APP.user.phone,status:'In Progress',updatedAt:isoNow()}:b);
+  DB.saveBookings(updated);
+  sendSystemMessage(bk.clientId, `🎉 Your TapStar has been assigned!\n\n👤 Name: ${APP.user.name}\n📱 Phone: ${APP.user.phone}\n\nThey are on their way. You can chat with them directly in the app.`, bookingId);
+  sendSystemMessage('admin', `⚡ ${APP.user.name} grabbed booking ${bookingId} for ${bk.clientName}.`, bookingId);
+  toast('Job grabbed! 🎉 Client has been notified.','success');
+  render();
+}
+function markJobComplete(bookingId) {
+  const bks = DB.bookings.map(b=>b.id===bookingId?{...b,status:'Completed',completedAt:isoNow(),updatedAt:isoNow()}:b);
+  DB.saveBookings(bks);
+  sendSystemMessage(DB.bookings.find(b=>b.id===bookingId)?.clientId, '✅ Your service has been marked complete! We hope you loved it. Please leave a review.', bookingId);
+  toast('Job marked complete! ✅','success');
+  render();
+}
+function sendLateAlert() {
+  const dur    = v('late-duration');
+  const reason = v('late-reason').trim();
+  const bk     = DB.bookings.find(b=>b.workerId===APP.user.id && b.status==='In Progress');
+  if(!bk) { toast('No active job found','error'); return; }
+  const msg = `⏰ Running Late Alert: ${APP.user.name} will be ${dur} late.${reason?' Reason: '+reason:''}`;
+  sendSystemMessage(bk.clientId, msg, bk.id);
+  // Also message admin
+  sendSystemMessage('admin', msg, bk.id);
+  closeModal('modal-late');
+  toast('Alert sent to client ✓','success');
+}
+function sendOnMyWay() {
+  const bk = DB.bookings.find(b=>b.workerId===APP.user.id && b.status==='In Progress');
+  if(!bk) { toast('No active job found','error'); return; }
+  sendSystemMessage(bk.clientId, `🚀 ${APP.user.name} is on the way to your location!`, bk.id);
+  sendSystemMessage('admin',     `🚀 ${APP.user.name} is on the way to ${bk.clientName}'s location (${bk.address}).`, bk.id);
+  toast('Client notified — On My Way! 🚀','success');
+}
+function sendSystemMessage(toId, text, bookingId) {
+  const msgs = DB.messages;
+  msgs.push({ id:uid(), from:APP.user?.id||'system', fromName:APP.user?.name||'WorkTap', to:toId, text, bookingId, createdAt:isoNow(), isSystem:true });
+  DB.saveMessages(msgs);
+}
+// Alias
+const sysMsg = (toId, text, bookingId='') => sendSystemMessage(toId, text, bookingId);
+
+// ═══════════════════════════════════════════════════
+// CHAT
+// ═══════════════════════════════════════════════════
+function sendMessage(toId, toName) {
+  const inp = document.getElementById('chat-inp');
+  const text = inp?.value?.trim();
+  if(!text) return;
+  const msgs = DB.messages;
+  msgs.push({ id:uid(), from:APP.user.id, fromName:APP.user.name, to:toId, text, createdAt:isoNow() });
+  DB.saveMessages(msgs);
+  if(inp) inp.value = '';
+  renderChatMessages(toId, toName);
+}
+function getThread(withId) {
+  return DB.messages.filter(m=>(m.from===APP.user.id&&m.to===withId)||(m.from===withId&&m.to===APP.user.id)).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+}
+function getMyChats() {
+  const msgs = DB.messages.filter(m=>m.from===APP.user.id||m.to===APP.user.id);
+  const seen = new Set();
+  const chats = [];
+  msgs.forEach(m=>{
+    const other = m.from===APP.user.id ? m.to : m.from;
+    const otherName = m.from===APP.user.id ? (m.toName||other) : m.fromName;
+    if(!seen.has(other)) { seen.add(other); chats.push({id:other,name:otherName,last:m}); }
+  });
+  return chats;
+}
+
+// ═══════════════════════════════════════════════════
+// ADMIN ACTIONS
+// ═══════════════════════════════════════════════════
+function adminConfirmBooking(bookingId) {
+  const bk = DB.bookings.find(b=>b.id===bookingId);
+  if(!bk) return;
+  // Set to Open so all workers can see and grab it
+  const bks = DB.bookings.map(b=>b.id===bookingId?{...b,status:'Open',paymentStatus:'Payment Confirmed',updatedAt:isoNow()}:b);
+  DB.saveBookings(bks);
+  // Notify client
+  sendSystemMessage(bk.clientId, `💰💰 Your payment for booking ${bookingId} has been confirmed! A TapStar will be assigned to you shortly.`, bookingId);
+  // Notify ALL workers
+  const workers = DB.users.filter(u=>u.role==='Worker'&&!u.deactivated);
+  workers.forEach(w=>{
+    sendSystemMessage(w.id, `💼🤝🏽 New job available! Booking ${bookingId} — ${(bk.services||[]).map(s=>s.name).join(', ')} — KES ${fmt(workerCommission(bk))} — First come first served! ⚡`, bookingId);
+  });
+  toast('Payment confirmed! Job posted to all workers ✓','success');
+  render();
+}
+function adminRejectBooking(bookingId) {
+  if(!confirm('Reject this booking?')) return;
+  const bks = DB.bookings.map(b=>b.id===bookingId?{...b,status:'Cancelled',paymentStatus:'Refund Processing',updatedAt:isoNow()}:b);
+  DB.saveBookings(bks);
+  toast('Booking rejected','warn');
+  render();
+}
+function adminCompleteBooking(bookingId) {
+  const bks = DB.bookings.map(b=>b.id===bookingId?{...b,status:'Completed',completedAt:isoNow(),updatedAt:isoNow()}:b);
+  DB.saveBookings(bks);
+  toast('Marked as complete ✓','success');
+  render();
+}
+function adminToggleWorker(userId) {
+  const users = DB.users;
+  const u = users.find(x=>x.id===userId);
+  if(!u) return;
+  u.isAvailable = !u.isAvailable;
+  DB.saveUsers(users);
+  toast(u.name+' availability updated','success');
+  render();
+}
+function adminFireWorker(userId) {
+  if(!confirm('Remove this worker from the platform?')) return;
+  const users = DB.users.filter(u=>u.id!==userId);
+  DB.saveUsers(users);
+  toast('Worker removed','warn');
+  render();
+}
+function adminDeactivateClient(userId) {
+  if(!confirm('Deactivate this client?')) return;
+  const users = DB.users.map(u=>u.id===userId?{...u,deactivated:true}:u);
+  DB.saveUsers(users);
+  toast('Client deactivated','warn');
+  render();
+}
+function addService() {
+  const cat   = v('svc-cat');
+  const name  = v('svc-name').trim();
+  const price = parseFloat(v('svc-price')) || 0;
+  const desc  = v('svc-desc').trim();
+  if(!name) { toast('Enter service name','warn'); return; }
+  const svcs = DB.services;
+  svcs.push({ id:uid(), cat, name, price, desc });
+  DB.saveServices(svcs);
+  closeModal('modal-admin-service');
+  toast('Service added ✓','success');
+  render();
+}
+function adminOpenPayWorker(userId) {
+  const u = DB.users.find(x=>x.id===userId);
+  if(!u) return;
+  APP._payWorkerId = userId;
+  const info = document.getElementById('pay-worker-info');
+  if(info) info.innerHTML = `<p style="font-weight:700;">${u.name}</p><p style="font-size:12px;color:var(--muted);">📱 ${u.phone}</p>`;
+  openModal('modal-pay-worker');
+}
+function processWorkerPay() {
+  const amount = parseFloat(v('pay-amount')) || 0;
+  const method = v('pay-method');
+  const note   = v('pay-note').trim();
+  if(!amount) { toast('Enter amount','warn'); return; }
+  const pays = DB.payments;
+  pays.push({ id:uid(), workerId:APP._payWorkerId, amount, method, note, paidBy:'admin', createdAt:isoNow() });
+  DB.savePayments(pays);
+  closeModal('modal-pay-worker');
+  toast(`Payment of KES ${fmt(amount)} recorded ✓`,'success');
+  render();
+}
+function adminResolveDispute(disputeId, resolution) {
+  const disps = DB.disputes.map(d=>d.id===disputeId?{...d,status:'Resolved',resolution,resolvedAt:isoNow()}:d);
+  DB.saveDisputes(disps);
+  toast('Dispute resolved ✓','success');
+  render();
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER HELPERS
+// ═══════════════════════════════════════════════════
+function renderChatMessages(toId, toName) {
+  const area = document.getElementById('chat-area');
+  if(!area) return;
+  const thread = getThread(toId);
+  area.innerHTML = thread.length ? thread.map(m=>{
+    const mine = m.from === APP.user.id;
+    return `<div style="display:flex;justify-content:${mine?'flex-end':'flex-start'};margin-bottom:10px;">
+      <div class="bubble bubble-${mine?'me':'them'}">
+        ${m.isSystem?`<span style="font-size:10px;color:rgba(255,255,255,.6);display:block;margin-bottom:3px;">System</span>`:''}
+        ${m.text}
+        <div style="font-size:9px;opacity:.5;margin-top:4px;text-align:right;">${timeAgo(m.createdAt)}</div>
+      </div>
+    </div>`;
+  }).join('') : `<p style="text-align:center;color:var(--muted);font-size:13px;margin-top:40px;">No messages yet. Say hello! 👋</p>`;
+  area.scrollTop = area.scrollHeight;
+}
+
+// ═══════════════════════════════════════════════════
+// SCREENS
+// ═══════════════════════════════════════════════════
+
+// ── SPLASH ──────────────────────────────────────────
+function screenSplash() {
+  return `
+  <div class="screen bg-hero" style="position:relative;overflow:hidden;">
+    <!-- Decorative circles -->
+    <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.3),transparent);top:-80px;right:-80px;pointer-events:none;"></div>
+    <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,.2),transparent);bottom:100px;left:-60px;pointer-events:none;"></div>
+
+    <div class="center fu" style="gap:0;">
+      <!-- Logo -->
+      <div style="margin-bottom:28px;">
+        <div style="width:90px;height:90px;border-radius:28px;background:linear-gradient(135deg,#5b21b6,#7c3aed,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:46px;margin:0 auto 18px;box-shadow:0 12px 40px rgba(124,58,237,.5);">💅</div>
+        <h1 class="display" style="font-size:38px;font-weight:700;letter-spacing:-1.5px;margin-bottom:6px;background:linear-gradient(135deg,#f0eaff,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">WorkTap</h1>
+        <p style="font-size:14px;color:var(--muted);">Online Hair & Beauty Salon</p>
+        <p style="font-size:11px;color:var(--dim);margin-top:4px;">Nairobi · Professional House Calls</p>
+      </div>
+
+      <!-- Features -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:36px;">
+        ${['✂️ Hair','💅 Nails','💄 Makeup','🧖 Spa'].map(f=>`
+          <span style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--purple);">${f}</span>
+        `).join('')}
+      </div>
+
+      <!-- CTA -->
+      <div style="width:100%;max-width:300px;display:flex;flex-direction:column;gap:12px;">
+        <button class="btn btn-pink btn-full btn-lg" onclick="go('register')">✨ Get Started</button>
+        <button class="btn btn-ghost btn-full" style="padding:14px;" onclick="go('login')">Sign In</button>
+      </div>
+
+      <p style="margin-top:20px;font-size:11px;color:var(--dim);">M-Pesa Payments · Till: ${TILL}</p>
+    </div>
+  </div>`;
+}
+
+// ── REGISTER ─────────────────────────────────────────
+function screenRegister() {
+  const role = APP._regRole || 'Client';
+  return `
+  <div class="screen bg-glow fu">
+    <div style="padding:24px 20px 40px;max-width:460px;">
+      <button onclick="go('splash')" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'Sora',sans-serif;display:flex;align-items:center;gap:6px;margin-bottom:24px;">← Back</button>
+
+      <div style="margin-bottom:28px;">
+        <h2 class="display" style="font-size:26px;font-weight:700;margin-bottom:6px;">Create Account</h2>
+        <p style="font-size:13px;color:var(--muted);">Join the WorkTap family</p>
+      </div>
+
+      <!-- Role selector -->
+      <div style="margin-bottom:20px;">
+        <label class="field-label">I am a…</label>
+        <div class="role-toggle">
+          <div class="role-opt ${role==='Client'?'on':''}" onclick="APP._regRole='Client';render();">🏠 Client</div>
+          <div class="role-opt ${role==='Worker'?'on':''}" onclick="APP._regRole='Worker';render();">⚡ Worker</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Full Name</label>
+        <div class="field-wrap"><span class="field-icon">👤</span><input class="inp has-icon" id="reg-name" placeholder="Your full name"/></div>
+      </div>
+      <div class="field">
+        <label class="field-label">Phone Number</label>
+        <div class="field-wrap"><span class="field-icon">📱</span><input class="inp has-icon" id="reg-phone" placeholder="07XX XXX XXX" inputmode="tel"/></div>
+      </div>
+      <div class="field">
+        <label class="field-label">ID / Passport Number</label>
+        <div class="field-wrap"><span class="field-icon">🪪</span><input class="inp has-icon" id="reg-id" placeholder="Your ID or Passport number"/></div>
+      </div>
+      <div class="field">
+        <label class="field-label">Nationality</label>
+        <select class="inp" id="reg-nat">
+          <option>Kenyan</option><option>Ugandan</option><option>Tanzanian</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Gender</label>
+        <select class="inp" id="reg-gender">
+          <option>Female</option><option>Male</option><option>Prefer not to say</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary btn-full btn-lg" id="reg-btn" onclick="doRegister()" style="margin-top:8px;">Create Account</button>
+
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--muted);">
+        Already registered? <span onclick="go('login')" style="color:var(--purple);font-weight:600;cursor:pointer;">Sign In</span>
+      </p>
+    </div>
+  </div>`;
+}
+
+// ── LOGIN ─────────────────────────────────────────────
+function screenLogin() {
+  return `
+  <div class="screen bg-glow fu">
+    <div style="padding:24px 20px 40px;max-width:460px;">
+      <button onclick="go('splash')" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'Sora',sans-serif;display:flex;align-items:center;gap:6px;margin-bottom:32px;">← Back</button>
+      <div style="text-align:center;margin-bottom:32px;">
+        <div style="font-size:52px;margin-bottom:12px;">💅</div>
+        <h2 class="display" style="font-size:26px;font-weight:700;margin-bottom:6px;">Welcome Back</h2>
+        <p style="font-size:13px;color:var(--muted);">Sign in with your phone & ID number</p>
+      </div>
+      <div class="card" style="padding:24px;margin-bottom:14px;">
+        <div class="field">
+          <label class="field-label">Phone Number</label>
+          <div class="field-wrap"><span class="field-icon">📱</span>
+            <input class="inp has-icon" id="log-phone" placeholder="07XX XXX XXX" inputmode="tel"/>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label class="field-label">ID / Passport Number (Password)</label>
+          <div class="field-wrap" style="position:relative;">
+            <span class="field-icon">🔒</span>
+            <input class="inp has-icon" id="log-id" placeholder="Your ID number" type="password"
+              style="padding-right:46px;" onkeydown="if(event.key==='Enter')doLogin()"/>
+            <span id="log-eye" onclick="togglePassView('log-id','log-eye')"
+              style="position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:18px;cursor:pointer;user-select:none;">👁️</span>
+          </div>
+        </div>
+        <p onclick="showForgotHint()"
+          style="font-size:12px;color:var(--purple);font-weight:600;cursor:pointer;text-align:right;margin-bottom:20px;padding:4px 0;">
+          Forgot your ID? 💡 Get a hint
+        </p>
+        <button class="btn btn-primary btn-full btn-lg" id="log-btn" onclick="doLogin()">Sign In →</button>
+      </div>
+      <p style="text-align:center;font-size:13px;color:var(--muted);">
+        New here? <span onclick="go('register')" style="color:var(--purple);font-weight:600;cursor:pointer;">Create Account</span>
+      </p>
+    </div>
+  </div>`;
+}
+
+// ── CLIENT HOME ───────────────────────────────────────
+function screenClientHome() {
+  const services = DB.services;
+  const cats = [...new Set(services.map(s=>s.cat))];
+  const selCat = APP._selCat || cats[0];
+  const filtered = services.filter(s=>s.cat===selCat);
+  const myBookings = DB.bookings.filter(b=>b.clientId===APP.user.id).slice(0,1)[0];
+
+  return `
+  <div class="screen fu">
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#1a0a2e,#0d0a1a);padding:22px 20px 24px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div>
+          <p style="font-size:11px;color:var(--muted);margin-bottom:2px;">Good ${greeting()} ✨</p>
+          <h2 class="display" style="font-size:20px;font-weight:700;">${APP.user.name.split(' ')[0]}</h2>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button onclick="go('brain_lab')" style="background:linear-gradient(135deg,#065f46,#34d399);border:none;border-radius:10px;padding:7px 12px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;display:flex;align-items:center;gap:5px;">🧠 BrainLab</button>
+          <button onclick="setTab('chat')" style="background:none;border:none;font-size:22px;cursor:pointer;position:relative;">
+            💬
+            ${hasUnreadMessages()?'<span style="position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--pink);border-radius:50%;"></span>':''}
+          </button>
+          <button onclick="setTab('profile')" style="background:none;border:none;cursor:pointer;">
+            <div class="avatar" style="width:38px;height:38px;font-size:14px;background:${avatarColor(APP.user.name)};">${initials(APP.user.name)}</div>
+          </button>
+        </div>
+      </div>
+
+      ${myBookings?`
+      <div class="card card-teal" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <p style="font-size:11px;color:var(--teal);font-weight:700;margin-bottom:2px;">Latest Booking</p>
+          <p style="font-size:13px;font-weight:600;">${myBookings.id} — ${statusBadge(myBookings.status)}</p>
+          ${myBookings.workerName?`<p style="font-size:11px;color:var(--muted);margin-top:2px;">⚡ ${myBookings.workerName} · ${myBookings.workerPhone}</p>`:''}
+        </div>
+        <button class="btn btn-teal btn-sm" onclick="setTab('bookings')">View</button>
+      </div>`:''}
+    </div>
+
+    <div class="page">
+      <!-- Categories -->
+      <div style="padding:16px 20px 4px;">
+        <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;">
+          ${cats.map(c=>`<span class="chip ${APP._selCat===c||(!APP._selCat&&c===cats[0])?'on':''}" onclick="APP._selCat='${c}';render();">${catIcon(c)} ${c}</span>`).join('')}
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div style="padding:8px 20px;">
+        <p class="sec-ttl">${selCat} <span style="color:var(--muted);font-weight:400;font-size:11px;">(${filtered.length} services)</span></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+          ${filtered.map(s=>{
+            const sel = APP.draft.services.find(d=>d.id===s.id);
+            return `
+            <div class="card ${sel?'card-pink':''}" style="padding:14px;cursor:pointer;transition:all .15s;border-color:${sel?'rgba(244,114,182,.4)':'var(--border)'};" onclick='toggleService(${JSON.stringify(s)})'>
+              ${sel?`<div style="position:absolute;top:8px;right:8px;width:18px;height:18px;background:var(--pink2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;">✓</div>`:''}
+              <p style="font-size:13px;font-weight:700;margin-bottom:4px;">${s.name}</p>
+              <p style="font-size:10px;color:var(--muted);margin-bottom:8px;line-height:1.4;">${s.desc||''}</p>
+              <span class="price-tag">KES ${fmt(s.price)}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart bar -->
+    ${APP.draft.services.length?`
+    <div class="total-bar">
+      <div>
+        <p style="font-size:11px;color:var(--muted);">${APP.draft.services.length} service${APP.draft.services.length>1?'s':''} selected</p>
+        <p style="font-size:20px;font-weight:900;color:var(--pink);">KES ${fmt(draftTotal())}</p>
+      </div>
+      <button class="btn btn-pink" onclick="go('client_checkout')">Checkout →</button>
+    </div>`:''}
+
+    ${renderBottomNav('home')}
+  </div>`;
+}
+
+// ── CLIENT CHECKOUT ───────────────────────────────────
+function screenClientCheckout() {
+  const tr = {'near':'Within estate (KES 300)','mid':'Within city (KES 600)','far':'Far/Outskirts (KES 1,200)'};
+  return `
+  <div class="screen fu">
+    <div style="background:linear-gradient(135deg,#1a0a2e,#0d0a1a);padding:16px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);">
+      <button onclick="go('client_home')" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;">←</button>
+      <h3 class="display" style="font-size:18px;font-weight:700;">Confirm Booking</h3>
+    </div>
+
+    <div class="page" style="padding:20px 20px 120px;">
+      <!-- Selected services -->
+      <div class="card" style="padding:18px;margin-bottom:14px;">
+        <p class="sec-ttl">🛍️ Selected Services</p>
+        ${APP.draft.services.map(s=>`
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+          <span style="font-size:13px;">${s.name}</span>
+          <span style="font-size:13px;font-weight:700;color:var(--pink);">KES ${fmt(s.price)}</span>
+        </div>`).join('')}
+      </div>
+
+      <!-- Date & Time -->
+      <div class="card" style="padding:18px;margin-bottom:14px;">
+        <p class="sec-ttl">📅 Schedule</p>
+        <div class="field">
+          <label class="field-label">Date</label>
+          <input class="inp" type="date" id="bk-date" value="${APP.draft.date}" min="${new Date().toISOString().split('T')[0]}" oninput="APP.draft.date=this.value"/>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label class="field-label">Preferred Time</label>
+          <input class="inp" type="time" id="bk-time" value="${APP.draft.time}" oninput="APP.draft.time=this.value"/>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="card" style="padding:18px;margin-bottom:14px;">
+        <p class="sec-ttl">📍 Location</p>
+        <div class="field">
+          <label class="field-label">Full Address</label>
+          <div class="field-wrap"><span class="field-icon">📍</span><input class="inp has-icon" id="bk-addr" placeholder="Estate, street, apartment number" value="${APP.draft.address}" oninput="APP.draft.address=this.value"/></div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label class="field-label">Transport Zone</label>
+          <select class="inp" onchange="APP.draft.transport=this.value;render();">
+            <option value="near" ${APP.draft.transport==='near'?'selected':''}>Within estate / building (+KES 300)</option>
+            <option value="mid"  ${APP.draft.transport==='mid' ?'selected':''}>Within the city (+KES 600)</option>
+            <option value="far"  ${APP.draft.transport==='far' ?'selected':''}>Outskirts / far (+KES 1,200)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="card" style="padding:18px;margin-bottom:14px;">
+        <div class="field" style="margin-bottom:0;">
+          <label class="field-label">Special Notes (optional)</label>
+          <textarea class="inp" placeholder="Any special requests, gate code, landmark…" oninput="APP.draft.notes=this.value">${APP.draft.notes}</textarea>
+        </div>
+      </div>
+
+      <!-- Bill -->
+      <div class="card card-gold" style="padding:18px;margin-bottom:14px;">
+        <p class="sec-ttl">💰 Total Bill</p>
+        ${APP.draft.services.map(s=>`
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(251,191,36,.15);">
+          <span style="font-size:12px;color:var(--muted);">${s.name}</span>
+          <span style="font-size:12px;font-weight:600;">KES ${fmt(s.price)}</span>
+        </div>`).join('')}
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(251,191,36,.15);">
+          <span style="font-size:12px;color:var(--muted);">Transport</span>
+          <span style="font-size:12px;font-weight:600;">KES ${fmt({near:300,mid:600,far:1200}[APP.draft.transport]||0)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:12px 0 0;">
+          <span style="font-size:16px;font-weight:800;">TOTAL</span>
+          <span style="font-size:22px;font-weight:900;color:var(--gold);">KES ${fmt(draftTotal())}</span>
+        </div>
+      </div>
+
+      <!-- M-Pesa info -->
+      <div class="card card-green" style="padding:18px;margin-bottom:20px;">
+        <p class="sec-ttl">📱 Pay via M-Pesa</p>
+        ${[
+          ['Go to','M-Pesa → Lipa na M-Pesa'],
+          ['Select','Buy Goods & Services'],
+          ['Till Number', `<span style="font-size:24px;font-weight:900;color:var(--green);letter-spacing:3px;">${TILL}</span>`],
+          ['Business Name',TILL_NAME],
+          ['Amount',`<strong style="color:var(--gold);font-size:18px;">KES ${fmt(draftTotal())}</strong>`],
+        ].map(([k,v])=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(52,211,153,.15);">
+          <span style="font-size:12px;color:var(--muted);">${k}</span>
+          <span style="font-size:13px;font-weight:600;">${v}</span>
+        </div>`).join('')}
+        <p style="font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6;">⚠️ Pay first, then click Submit below. Admin will confirm your payment and assign a TapStar.</p>
+      </div>
+
+      <button class="btn btn-gold btn-full btn-lg" onclick="submitBooking()">✅ I've Paid — Submit Booking</button>
+    </div>
+  </div>`;
+}
+
+// ── CLIENT BOOKINGS ───────────────────────────────────
+function screenClientBookings() {
+  const bookings = DB.bookings.filter(b=>b.clientId===APP.user.id).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  return `
+  <div class="screen fu">
+    <div class="sticky-hdr" style="padding:18px 20px;">
+      <h2 class="display" style="font-size:20px;font-weight:700;">My Bookings</h2>
+      <p style="font-size:12px;color:var(--muted);">Track · Manage · Chat</p>
+    </div>
+    <div class="page">
+      <div style="padding:16px 20px;">
+        ${!bookings.length?`
+        <div class="card" style="padding:48px;text-align:center;">
+          <p style="font-size:48px;margin-bottom:12px;">📭</p>
+          <p style="color:var(--muted);font-size:14px;">No bookings yet</p>
+          <button class="btn btn-pink" style="margin-top:16px;" onclick="setTab('home')">Book a Service →</button>
+        </div>`:
+        bookings.map(b=>`
+        <div class="card" style="margin-bottom:14px;overflow:hidden;">
+          <div style="padding:14px 16px 10px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+              <div>
+                <p style="font-weight:700;font-size:14px;margin-bottom:2px;">${b.id}</p>
+                <p style="font-size:11px;color:var(--muted);">📅 ${b.date||'TBD'} ${b.time?'⏰ '+b.time:''}</p>
+              </div>
+              ${statusBadge(b.status)}
+            </div>
+            <div style="margin-bottom:8px;">
+              ${b.services?.map(s=>`<span style="font-size:11px;color:var(--muted);">${s.name}</span>`).join(' · ')||''}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:15px;font-weight:800;color:var(--pink);">KES ${fmt(b.total)}</span>
+              <span style="font-size:11px;color:var(--muted);">${b.status==='Pending'?(b.paymentStatus||''):''}</span>
+            </div>
+            ${b.workerName?`
+            <div class="card card-teal" style="padding:10px 12px;margin-top:10px;">
+              <p style="font-size:12px;color:var(--teal);font-weight:700;">⚡ Your TapStar</p>
+              <p style="font-size:13px;font-weight:600;">${b.workerName}</p>
+              <p style="font-size:11px;color:var(--muted);">📱 ${b.workerPhone}</p>
+            </div>`:''}
+            ${b.status==='Open'?`
+            <div class="card" style="padding:10px 12px;margin-top:10px;background:rgba(96,165,250,.08);border-color:rgba(96,165,250,.25);">
+              <p style="font-size:12px;color:var(--blue);">✅ Payment confirmed! A TapStar will grab your job shortly…</p>
+            </div>`:''}
+            ${b.address?`<p style="font-size:11px;color:var(--muted);margin-top:6px;">📍 ${b.address}</p>`:''}
+          </div>
+          <div style="border-top:1px solid var(--border);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;">
+            ${['Pending','Open','In Progress'].includes(b.status)?`
+              <button class="btn btn-danger btn-sm" onclick="openCancel('${b.id}')">❌ Cancel</button>
+            `:''}
+            ${['Open','In Progress','Completed'].includes(b.status)?`
+              <button class="btn btn-danger btn-sm" onclick="openDispute('${b.id}')">⚖️ Dispute</button>
+            `:''}
+            ${b.workerId?`
+              <button class="btn btn-ghost btn-sm" onclick="APP.chatWith={id:'${b.workerId}',name:'${b.workerName}',role:'Worker'};setTab('chat');">💬 Chat Worker</button>
+            `:''}
+            <button class="btn btn-ghost btn-sm" onclick="APP.chatWith={id:'admin',name:'Admin',role:'Admin'};setTab('chat');">💬 Chat Admin</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${renderBottomNav('bookings')}
+  </div>`;
+}
+
+// ── CLIENT CHAT ────────────────────────────────────────
+function screenClientChat() {
+  const chats = getMyChats();
+  const cw = APP.chatWith;
+
+  if(cw) {
+    return `
+    <div class="screen fu" style="display:flex;flex-direction:column;height:100vh;">
+      <div class="sticky-hdr" style="padding:14px 16px;display:flex;align-items:center;gap:12px;">
+        <button onclick="APP.chatWith=null;APP.tab='chat';render();" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;">←</button>
+        <div class="avatar" style="width:38px;height:38px;font-size:13px;background:${avatarColor(cw.name||'?')};">${initials(cw.name||'?')}</div>
+        <div style="flex:1;"><p style="font-weight:700;font-size:14px;">${cw.name}</p><p style="font-size:11px;color:var(--green);">🟢 Active</p></div>
+        ${refreshBtn()}
+      </div>
+      <div id="chat-area" style="flex:1;overflow-y:auto;padding:16px 16px 80px;"></div>
+      <div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:rgba(19,15,36,.97);border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;">
+        <input id="chat-inp" class="inp" placeholder="Type a message…" style="flex:1;border-radius:24px;padding:10px 16px;" onkeydown="if(event.key==='Enter')sendMessage('${cw.id}','${cw.name}')"/>
+        <button onclick="sendMessage('${cw.id}','${cw.name}')" class="btn btn-primary" style="width:44px;height:44px;border-radius:50%;padding:0;flex-shrink:0;">➤</button>
+      </div>
+    </div>`;
+  }
+
+  // Check if admin has unread
+  const adminUnread = DB.messages.filter(m=>m.from==='admin'&&m.to===APP.user.id&&!(m.readBy||[]).includes(APP.user.id)).length;
+  const adminLast   = DB.messages.filter(m=>(m.from==='admin'&&m.to===APP.user.id)||(m.from===APP.user.id&&m.to==='admin')).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))[0];
+
+  return `
+  <div class="screen fu">
+    <div class="sticky-hdr" style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <h2 class="display" style="font-size:20px;font-weight:700;">Messages</h2>${refreshBtn()}
+    </div>
+    <div class="page"><div style="padding:16px 20px;">
+      <!-- Admin chat always first -->
+      <div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;cursor:pointer;align-items:center;${adminUnread?'border-color:var(--purple);':''}"
+        onclick="APP.chatWith={id:'admin',name:'Admin (Maureen)'};render();">
+        <div style="position:relative;">
+          <div class="avatar" style="width:46px;height:46px;font-size:18px;background:linear-gradient(135deg,#5b21b6,#7c3aed);">👑</div>
+          ${adminUnread?`<span style="position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--purple);border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff;">${adminUnread}</span>`:''}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;">
+            <p style="font-weight:${adminUnread?800:700};font-size:14px;">Admin (Maureen)</p>
+            ${adminLast?`<p style="font-size:10px;color:var(--muted);">${timeAgo(adminLast.createdAt)}</p>`:''}
+          </div>
+          <p style="font-size:12px;color:${adminUnread?'var(--text)':'var(--muted)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${adminLast?(adminLast.text||'').substring(0,40):'Tap to message admin'}</p>
+        </div>
+      </div>
+      <!-- Other chats sorted by recency -->
+      ${chats.filter(c=>c.id!=='admin').map(c=>`
+      <div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;cursor:pointer;align-items:center;${c.unread?'border-color:var(--purple);':''}"
+        onclick="APP.chatWith={id:'${c.id}',name:'${c.name}'};render();">
+        <div style="position:relative;">
+          <div class="avatar" style="width:46px;height:46px;font-size:16px;background:${avatarColor(c.name)};">${initials(c.name)}</div>
+          ${c.unread?`<span style="position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--pink);border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff;">${c.unread}</span>`:''}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;">
+            <p style="font-weight:${c.unread?800:600};font-size:14px;">${c.name}</p>
+            <p style="font-size:10px;color:var(--muted);flex-shrink:0;">${timeAgo(c.last?.createdAt||isoNow())}</p>
+          </div>
+          <p style="font-size:12px;color:${c.unread?'var(--text)':'var(--muted)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${(c.last?.text||'').substring(0,45)}</p>
+        </div>
+      </div>`).join('')}
+    </div></div>
+    ${renderBottomNav('chat')}
+  </div>`;
+}
+
+// ── CLIENT PROFILE ────────────────────────────────────
+function screenClientProfile() {
+  const u = APP.user;
+  const myBookings = DB.bookings.filter(b=>b.clientId===u.id);
+  const completed  = myBookings.filter(b=>b.status==='Completed').length;
+
+  return `
+  <div class="screen fu">
+    <div style="background:linear-gradient(135deg,#1a0a2e,#0d0a1a);padding:36px 24px 28px;text-align:center;border-bottom:1px solid var(--border);">
+      <div class="avatar" style="width:76px;height:76px;font-size:26px;margin:0 auto 14px;background:${avatarColor(u.name)};box-shadow:0 4px 20px rgba(0,0,0,.4);">${initials(u.name)}</div>
+      <h2 class="display" style="font-size:20px;font-weight:700;margin-bottom:4px;">${u.name}</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">📱 ${u.phone} · ${u.nationality||''}</p>
+      <span class="badge badge-purple">🏠 Client</span>
+    </div>
+    <div class="page">
+      <div style="padding:16px 20px;">
+        <div style="display:flex;gap:10px;margin-bottom:16px;">
+          ${[['📋',myBookings.length,'Bookings'],['✅',completed,'Completed']].map(([i,v,l])=>`
+          <div class="card" style="flex:1;padding:14px;text-align:center;">
+            <p style="font-size:22px;margin-bottom:4px;">${i}</p>
+            <p style="font-size:20px;font-weight:800;">${v}</p>
+            <p style="font-size:10px;color:var(--muted);">${l}</p>
+          </div>`).join('')}
+        </div>
+
+        ${[
+          ['👤','Personal Details',`${u.name} · ${u.gender||''} · ${u.nationality||''}`],
+          ['📱','Phone',u.phone],
+          ['🪪','ID Number','••••••••'],
+          ['📅','Joined',new Date(u.joinDate).toLocaleDateString()],
+        ].map(([i,l,v])=>`
+        <div class="card" style="padding:14px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:center;">
+          <span style="font-size:20px;">${i}</span>
+          <div style="flex:1;"><p style="font-size:11px;color:var(--muted);margin-bottom:2px;">${l}</p><p style="font-size:13px;font-weight:500;">${v}</p></div>
+        </div>`).join('')}
+
+        <button class="btn btn-danger btn-full" style="margin-top:8px;" onclick="APP.user=null;go('splash');">🚪 Sign Out</button>
+      </div>
+    </div>
+    ${renderBottomNav('profile')}
+  </div>`;
+}
+
+// ── WORKER HOME ───────────────────────────────────────
+function screenWorkerHome() {
+  const u = APP.user;
+  const allBks = DB.bookings.filter(b=>b.status==='Open' && !b.workerId);
+  const myBks  = DB.bookings.filter(b=>b.workerId===u.id);
+  const inProg = myBks.find(b=>b.status==='In Progress');
+  const isAvail = u.isAvailable !== false;
+  const earn = getWorkerEarnings(u.id);
+  const nextSun = getNextSunday();
+  const daysLeft = Math.ceil((nextSun-new Date())/(1000*60*60*24));
+
+  return `
+  <div class="screen fu">
+    <div style="background:linear-gradient(135deg,#0a1628,#0d0a1a);padding:22px 20px 24px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div>
+          <p style="font-size:11px;color:var(--muted);">Good ${greeting()} ⚡</p>
+          <h2 class="display" style="font-size:20px;font-weight:700;">${u.name.split(' ')[0]}</h2>
+          <span class="badge ${isAvail?'badge-green':'badge-red'}" style="margin-top:4px;">
+            <span class="avail-dot ${isAvail?'avail-on':'avail-off'}"></span>
+            ${isAvail?'Available':'Unavailable'}
+          </span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          ${refreshBtn()}
+          <button onclick="go('brain_lab')" style="background:linear-gradient(135deg,#065f46,#34d399);border:none;border-radius:10px;padding:7px 10px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;">🧠 Lab</button>
+          <button onclick="toggleAvailability()" class="btn ${isAvail?'btn-danger':'btn-success'} btn-sm">
+            ${isAvail?'Go Offline':'Go Online'}
+          </button>
+        </div>
+      </div>
+
+      <!-- Earnings cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+        ${[['Today',earn.todayAmt],['This Week',earn.weekAmt],['This Month',earn.monthAmt]].map(([l,v])=>`
+        <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:12px;padding:10px;text-align:center;">
+          <p style="font-size:9px;color:var(--muted);margin-bottom:2px;text-transform:uppercase;">${l}</p>
+          <p style="font-size:13px;font-weight:800;color:var(--gold);">KES ${fmt(v)}</p>
+        </div>`).join('')}
+      </div>
+
+      <!-- Unpaid this week -->
+      <div style="background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+        <div><p style="font-size:11px;color:var(--green);font-weight:700;">💰 Unpaid this week</p>
+        <p style="font-size:10px;color:var(--muted);">Payday Sunday · ${daysLeft} day${daysLeft!==1?'s':''} away</p></div>
+        <p style="font-size:18px;font-weight:900;color:var(--green);">KES ${fmt(earn.current)}</p>
+      </div>
+    </div>
+
+    <div class="page">
+      ${inProg?`
+      <!-- Active job -->
+      <div style="padding:16px 20px 0;">
+        <p style="font-size:13px;font-weight:800;margin-bottom:10px;">🔄 Active Job</p>
+        <div class="card card-teal" style="padding:16px;margin-bottom:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+            <div>
+              <p style="font-weight:700;font-size:15px;">${inProg.clientName}</p>
+              <p style="font-size:11px;color:var(--muted);">📱 ${inProg.clientPhone}</p>
+              <p style="font-size:11px;color:var(--muted);">📍 ${inProg.address}</p>
+              <p style="font-size:11px;color:var(--muted);margin-top:3px;">📅 ${inProg.date||'TBD'} ${inProg.time?'⏰ '+inProg.time:''}</p>
+            </div>
+            ${statusBadge(inProg.status)}
+          </div>
+          <!-- Services -->
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">
+            ${(inProg.services||[]).map(s=>`<span style="background:rgba(45,212,191,.15);border:1px solid rgba(45,212,191,.3);border-radius:20px;padding:3px 10px;font-size:11px;color:var(--teal);">${s.name}</span>`).join('')}
+          </div>
+          <!-- Your payout -->
+          <div style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);border-radius:10px;padding:10px 12px;margin-bottom:10px;">
+            <p style="font-size:11px;color:var(--gold);font-weight:700;">Your Payout for this Job</p>
+            <p style="font-size:20px;font-weight:900;color:var(--gold);">KES ${fmt(workerCommission(inProg))}</p>
+          </div>
+          <!-- Map link -->
+          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(inProg.address||'Nairobi')}" target="_blank" class="btn btn-teal btn-sm" style="text-decoration:none;display:inline-flex;margin-bottom:10px;">📍 Open in Google Maps</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-gold btn-sm" onclick="sendOnMyWay()">🚀 On My Way</button>
+            <button class="btn btn-ghost btn-sm" onclick="openModal('modal-late')">⏰ Running Late</button>
+            <button class="btn btn-success btn-sm" onclick="markJobComplete('${inProg.id}')">✅ Mark Complete</button>
+            <button class="btn btn-danger btn-sm" onclick="openDispute('${inProg.id}')">⚖️ Dispute</button>
+            <button class="btn btn-ghost btn-sm" onclick="APP.chatWith={id:'${inProg.clientId}',name:'${inProg.clientName}',role:'Client'};go('worker_chat');">💬 Chat Client</button>
+          </div>
+        </div>
+      </div>`:''}
+
+      <!-- Available jobs -->
+      <div style="padding:16px 20px 0;">
+        <p style="font-size:13px;font-weight:800;margin-bottom:12px;">📋 Available Jobs (${allBks.length})</p>
+        ${!allBks.length?`
+        <div class="card" style="padding:40px;text-align:center;">
+          <p style="font-size:40px;margin-bottom:8px;">📭</p>
+          <p style="color:var(--muted);font-size:13px;">No open jobs right now. Check back soon!</p>
+        </div>`:
+        allBks.map(b=>`
+        <div class="card" style="margin-bottom:12px;overflow:hidden;">
+          <div style="padding:14px 16px 10px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <p style="font-weight:700;font-size:14px;">${b.id}</p>
+              <span style="font-size:14px;font-weight:900;color:var(--gold);">KES ${fmt(workerCommission(b))}</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:4px;">📅 ${b.date||'TBD'} ${b.time?'⏰ '+b.time:''}</p>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">📍 ${b.address}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              ${(b.services||[]).map(s=>`<span style="background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:11px;">${s.name}</span>`).join('')}
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding:10px 14px;display:flex;gap:8px;">
+            ${!inProg?`<button class="btn btn-pink btn-sm" onclick="grabBooking('${b.id}')">⚡ Grab This Job</button>`:`<p style="font-size:12px;color:var(--muted);padding:6px 0;">Complete current job first</p>`}
+            <button class="btn btn-ghost btn-sm" onclick="APP.chatWith={id:'admin',name:'Admin',role:'Admin'};go('worker_chat');">💬 Ask Admin</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+    ${renderWorkerNav('home')}
+  </div>`;
+}
+
+// ── WORKER PROFILE ─────────────────────────────────────
+function screenWorkerProfile() {
+  const u = APP.user;
+  return `
+  <div class="screen fu">
+    <div style="background:linear-gradient(135deg,#0a1628,#0d0a1a);padding:36px 24px 28px;text-align:center;border-bottom:1px solid var(--border);">
+      <div class="avatar" style="width:76px;height:76px;font-size:26px;margin:0 auto 14px;background:${avatarColor(u.name)};box-shadow:0 4px 20px rgba(0,0,0,.4);">${initials(u.name)}</div>
+      <h2 class="display" style="font-size:20px;font-weight:700;margin-bottom:4px;">${u.name}</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:4px;">📱 ${u.phone}</p>
+      <span class="badge badge-purple">⚡ Worker</span>
+    </div>
+    <div class="page">
+      <div style="padding:16px 20px;">
+        <!-- Skills -->
+        <div class="card" style="padding:18px;margin-bottom:14px;">
+          <p class="sec-ttl">🎯 My Skills</p>
+          <div id="skills-display" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;">
+            ${(u.skills||[]).length?u.skills.map(s=>`<span class="chip on">${s}</span>`).join(''):'<p style="font-size:12px;color:var(--muted);">No skills added yet</p>'}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input class="inp" id="skill-inp" placeholder="Add a skill…" style="flex:1;" onkeydown="if(event.key==='Enter')addSkill()"/>
+            <button class="btn btn-primary btn-sm" onclick="addSkill()">Add</button>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="card" style="padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <p style="font-weight:700;font-size:14px;margin-bottom:4px;">Availability Status</p>
+            <p style="font-size:12px;color:var(--muted);">Toggle whether you can accept jobs</p>
+          </div>
+          <button class="btn ${u.isAvailable?'btn-success':'btn-danger'}" onclick="toggleAvailability()">
+            ${u.isAvailable?'✅ Available':'🔴 Unavailable'}
+          </button>
+        </div>
+
+        <!-- Info -->
+        ${[
+          ['📱','Phone',u.phone],
+          ['🪪','ID',u.idNumber?'••••••••':'Not set'],
+          ['🌍','Nationality',u.nationality||''],
+          ['👤','Gender',u.gender||''],
+          ['📅','Joined',new Date(u.joinDate).toLocaleDateString()],
+        ].map(([i,l,v])=>`
+        <div class="card" style="padding:14px 16px;margin-bottom:8px;display:flex;gap:12px;align-items:center;">
+          <span style="font-size:20px;">${i}</span>
+          <div style="flex:1;"><p style="font-size:11px;color:var(--muted);margin-bottom:2px;">${l}</p><p style="font-size:13px;font-weight:500;">${v}</p></div>
+        </div>`).join('')}
+
+        <button class="btn btn-danger btn-full" style="margin-top:8px;" onclick="APP.user=null;go('splash');">🚪 Sign Out</button>
+      </div>
+    </div>
+    ${renderWorkerNav('profile')}
+  </div>`;
+}
+
+function addSkill() {
+  const inp = document.getElementById('skill-inp');
+  const skill = inp?.value?.trim();
+  if(!skill) return;
+  const users = DB.users;
+  const me = users.find(u=>u.id===APP.user.id);
+  if(!me) return;
+  if(!me.skills) me.skills = [];
+  if(!me.skills.includes(skill)) {
+    me.skills.push(skill);
+    DB.saveUsers(users);
+    APP.user.skills = me.skills;
+    toast('Skill added ✓','success');
+    render();
+  }
+  if(inp) inp.value = '';
+}
+
+// ── ADMIN HOME ─────────────────────────────────────────
+function screenAdminHome() {
+  const tab = APP.adminTab || 'bookings';
+  const allBks    = DB.bookings.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  const allUsers  = DB.users;
+  const workers   = allUsers.filter(u=>u.role==='Worker');
+  const clients   = allUsers.filter(u=>u.role==='Client');
+  const disputes  = DB.disputes;
+  const messages  = DB.messages;
+  const services  = DB.services;
+  const payments  = DB.payments;
+
+  const pending   = allBks.filter(b=>b.status==='Pending');
+  const revenue   = allBks.filter(b=>b.status==='Completed').reduce((a,b)=>a+(b.total||0),0);
+
+  const cats = [...new Set(services.map(s=>s.cat))];
+
+  let content = '';
+
+  if(tab==='bookings') {
+    content = `
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;">
+      ${['All','Pending','Confirmed','In Progress','Completed','Dispute','Cancelled'].map(f=>`
+      <span class="chip ${(APP._bkFilter||'All')===f?'on':''}" onclick="APP._bkFilter='${f}';render();">${f}</span>`).join('')}
+    </div>
+    ${allBks.filter(b=>!APP._bkFilter||APP._bkFilter==='All'||b.status===APP._bkFilter).map(b=>`
+    <div class="card" style="margin-bottom:12px;overflow:hidden;">
+      <div style="padding:14px 16px 10px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <div>
+            <p style="font-weight:700;font-size:14px;">${b.id}</p>
+            <p style="font-size:12px;color:var(--muted);">${b.clientName} · 📱 ${b.clientPhone}</p>
+            <p style="font-size:11px;color:var(--muted);">📅 ${b.date||'TBD'} · KES ${fmt(b.total)}</p>
+          </div>
+          ${statusBadge(b.status)}
+        </div>
+        ${b.workerName?`<p style="font-size:12px;color:var(--teal);">⚡ ${b.workerName} · ${b.workerPhone}</p>`:''}
+        ${b.address?`<p style="font-size:11px;color:var(--muted);">📍 ${b.address}</p>`:''}
+      </div>
+      <div style="border-top:1px solid var(--border);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;">
+        ${b.status==='Pending'?`
+          <button class="btn btn-success btn-sm" onclick="adminConfirmBooking('${b.id}')">✅ Confirm & Post to Workers</button>
+          <button class="btn btn-primary btn-sm" onclick="openAssign('${b.id}')">⚡ Assign Directly</button>
+          <button class="btn btn-danger btn-sm" onclick="adminRejectBooking('${b.id}')">❌ Reject</button>
+        `:''}
+        ${b.status==='Open'?`
+          <button class="btn btn-primary btn-sm" onclick="openAssign('${b.id}')">⚡ Assign Worker</button>
+          <p style="font-size:11px;color:var(--blue);padding:6px 0;">📋 Open — waiting for workers to grab</p>
+        `:''}
+        ${b.status==='In Progress'?`
+          <button class="btn btn-success btn-sm" onclick="adminCompleteBooking('${b.id}')">✅ Mark Complete</button>
+        `:''}
+        <button class="btn btn-ghost btn-sm" onclick="APP.chatWith={id:'${b.clientId}',name:'${b.clientName}',role:'Client'};APP.adminTab='chats';render();">💬 Chat Client</button>
+        ${b.workerId?`<button class="btn btn-ghost btn-sm" onclick="APP.chatWith={id:'${b.workerId}',name:'${b.workerName}',role:'Worker'};APP.adminTab='chats';render();">💬 Chat Worker</button>`:''}
+      </div>
+    </div>`).join('')||`<div class="card" style="padding:40px;text-align:center;"><p style="color:var(--muted);">No bookings</p></div>`}`;
+  }
+
+  if(tab==='workers') {
+    content = `
+    <button class="btn btn-primary btn-full" style="margin-bottom:14px;" onclick="go('register');APP._regRole='Worker';">+ Add Worker</button>
+    ${workers.map(w=>`
+    <div class="card" style="margin-bottom:10px;padding:14px 16px;">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+        <div class="avatar" style="width:44px;height:44px;font-size:15px;background:${avatarColor(w.name)};">${initials(w.name)}</div>
+        <div style="flex:1;">
+          <p style="font-weight:700;font-size:14px;">${w.name}</p>
+          <p style="font-size:11px;color:var(--muted);">📱 ${w.phone} · ${w.nationality||''}</p>
+          ${(w.skills||[]).length?`<p style="font-size:11px;color:var(--purple);margin-top:2px;">${w.skills.slice(0,3).join(' · ')}</p>`:''}
+        </div>
+        <span class="badge ${w.isAvailable?'badge-green':'badge-red'}">
+          <span class="avail-dot ${w.isAvailable?'avail-on':'avail-off'}"></span>
+          ${w.isAvailable?'Available':'Unavailable'}
+        </span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="adminToggleWorker('${w.id}')">🔄 Toggle Availability</button>
+        <button class="btn btn-gold btn-sm" onclick="adminOpenPayWorker('${w.id}')">💸 Pay</button>
+        <button class="btn btn-ghost btn-sm" onclick="APP.chatWith={id:'${w.id}',name:'${w.name}',role:'Worker'};APP.adminTab='chats';render();">💬 Chat</button>
+        <button class="btn btn-danger btn-sm" onclick="adminFireWorker('${w.id}')">🔥 Remove</button>
+      </div>
+    </div>`).join('')||`<div class="card" style="padding:40px;text-align:center;"><p style="color:var(--muted);">No workers</p></div>`}`;
+  }
+
+  if(tab==='clients') {
+    content = clients.map(c=>`
+    <div class="card" style="margin-bottom:10px;padding:14px 16px;">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+        <div class="avatar" style="width:44px;height:44px;font-size:15px;background:${avatarColor(c.name)};">${initials(c.name)}</div>
+        <div style="flex:1;">
+          <p style="font-weight:700;font-size:14px;">${c.name} ${c.deactivated?'<span class="badge badge-red">Deactivated</span>':''}</p>
+          <p style="font-size:11px;color:var(--muted);">📱 ${c.phone} · ${c.nationality||''}</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="APP.chatWith={id:'${c.id}',name:'${c.name}',role:'Client'};APP.adminTab='chats';render();">💬 Chat</button>
+        ${!c.deactivated?`<button class="btn btn-danger btn-sm" onclick="adminDeactivateClient('${c.id}')">🚫 Deactivate</button>`:''}
+      </div>
+    </div>`).join('')||`<div class="card" style="padding:40px;text-align:center;"><p style="color:var(--muted);">No clients</p></div>`;
+  }
+
+  if(tab==='services') {
+    content = `
+    <button class="btn btn-primary btn-full" style="margin-bottom:14px;" onclick="openModal('modal-admin-service')">+ Add Service</button>
+    ${cats.map(cat=>`
+    <div style="margin-bottom:16px;">
+      <p style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;">${catIcon(cat)} ${cat}</p>
+      ${services.filter(s=>s.cat===cat).map(s=>`
+      <div class="card" style="padding:12px 14px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div style="flex:1;">
+            <p style="font-weight:600;font-size:13px;">${s.name}</p>
+            ${s.desc?`<p style="font-size:11px;color:var(--muted);">${s.desc}</p>`:''}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <input type="number" value="${s.price}"
+              style="width:80px;background:var(--bg3);border:1.5px solid var(--border);border-radius:8px;padding:6px 8px;font-size:12px;font-family:'Sora',sans-serif;color:var(--gold);font-weight:700;text-align:right;outline:none;"
+              onchange="editServicePrice('${s.id}',this.value)"
+              onfocus="this.style.borderColor='var(--gold)'"
+              onblur="this.style.borderColor='var(--border)'"/>
+            <span style="font-size:11px;color:var(--muted);">KES</span>
+            <button onclick="removeService('${s.id}')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:18px;padding:0 4px;">×</button>
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>`).join('')}`;
+  }
+
+  if(tab==='disputes') {
+    content = disputes.length ? disputes.map(d=>`
+    <div class="card card-red" style="margin-bottom:12px;padding:16px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <p style="font-weight:700;font-size:14px;">Dispute — ${d.bookingId}</p>
+        <span class="badge ${d.status==='Open'?'badge-red':'badge-green'}">${d.status}</span>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:4px;">By: ${d.raisedByName} (${d.raisedByRole})</p>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:4px;">Category: ${d.category}</p>
+      <p style="font-size:13px;margin-bottom:12px;">${d.description}</p>
+      ${d.status==='Open'?`
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-success btn-sm" onclick="adminResolveDispute('${d.id}','Resolved in client favour')">✅ Client Wins</button>
+        <button class="btn btn-ghost btn-sm" onclick="adminResolveDispute('${d.id}','Resolved in worker favour')">⚡ Worker Wins</button>
+        <button class="btn btn-gold btn-sm" onclick="adminResolveDispute('${d.id}','50% refund issued')">50% Refund</button>
+      </div>`:`<p style="font-size:12px;color:var(--green);">Resolution: ${d.resolution}</p>`}
+    </div>`).join('') : `<div class="card" style="padding:40px;text-align:center;"><p style="font-size:40px;margin-bottom:8px;">🎉</p><p style="color:var(--muted);">No disputes</p></div>`;
+  }
+
+  if(tab==='chats') {
+    if(APP.chatWith) {
+      const cw = APP.chatWith;
+      return `
+      <div style="display:flex;flex-direction:column;height:100vh;background:var(--bg);">
+        <div class="sticky-hdr" style="padding:14px 16px;display:flex;align-items:center;gap:12px;">
+          <button onclick="APP.chatWith=null;APP.adminTab='chats';render();" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;">←</button>
+          <div class="avatar" style="width:38px;height:38px;font-size:13px;background:${avatarColor(cw.name)};">${initials(cw.name)}</div>
+          <div style="flex:1;"><p style="font-weight:700;font-size:14px;">${cw.name}</p><p style="font-size:11px;color:var(--muted);">${cw.role||''}</p></div>
+          ${refreshBtn()}
+        </div>
+        <div id="chat-area" style="flex:1;overflow-y:auto;padding:16px 16px 80px;"></div>
+        <div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:rgba(19,15,36,.97);border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;">
+          <input id="chat-inp" class="inp" placeholder="Type…" style="flex:1;border-radius:24px;padding:10px 16px;" onkeydown="if(event.key==='Enter')sendMessage('${cw.id}','${cw.name}')"/>
+          <button onclick="sendMessage('${cw.id}','${cw.name}')" class="btn btn-primary" style="width:44px;height:44px;border-radius:50%;padding:0;flex-shrink:0;">➤</button>
+        </div>
+      </div>`;
+    }
+    // Build all conversations admin can see — sorted by most recent, unread on top
+    const adminMsgs = DB.messages;
+    const convMap = {};
+    adminMsgs.forEach(m=>{
+      // Admin sees all — group by pair
+      const pair = [m.from, m.to].filter(x=>x!=='admin').sort().join('|');
+      if(!convMap[pair]) {
+        const otherId   = m.from==='admin' ? m.to : m.from;
+        const otherName = m.from==='admin' ? (m.toName||m.to) : m.fromName;
+        const u         = DB.users.find(x=>x.id===otherId)||{};
+        convMap[pair]   = {id:otherId, name:otherName||u.name||otherId, role:u.role||'', last:m, unread:0};
+      } else if(new Date(m.createdAt) > new Date(convMap[pair].last.createdAt)) {
+        convMap[pair].last = m;
+      }
+      if(m.to==='admin' && !(m.readBy||[]).includes('admin')) convMap[pair].unread++;
+    });
+    const convList = Object.values(convMap).sort((a,b)=>new Date(b.last.createdAt)-new Date(a.last.createdAt));
+
+    content = convList.length ? convList.map(c=>`
+    <div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;cursor:pointer;align-items:center;${c.unread?'border-color:var(--purple);':''}"
+      onclick="APP.chatWith={id:'${c.id}',name:'${c.name}',role:'${c.role}'};APP.adminTab='chats';render();">
+      <div style="position:relative;">
+        <div class="avatar" style="width:44px;height:44px;font-size:15px;background:${avatarColor(c.name)};">${initials(c.name)}</div>
+        ${c.unread?`<span style="position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--purple);border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff;">${c.unread}</span>`:''}
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <p style="font-weight:${c.unread?800:600};font-size:14px;">${c.name}</p>
+          <p style="font-size:10px;color:var(--muted);flex-shrink:0;margin-left:8px;">${timeAgo(c.last.createdAt)}</p>
+        </div>
+        <p style="font-size:12px;color:${c.unread?'var(--text)':'var(--muted)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;">${c.last.text||''}</p>
+        ${c.role?`<span class="badge badge-purple" style="margin-top:4px;font-size:9px;">${c.role}</span>`:''}
+      </div>
+    </div>`).join('') : `<div class="card" style="padding:40px;text-align:center;"><p style="font-size:32px;margin-bottom:8px;">💬</p><p style="color:var(--muted);">No conversations yet</p></div>`;
+  }
+
+  if(tab==='payments') {
+    const catRates = {'Hair — Adults':'60%','Hair — Kids':'60%','Nails':'40%','Manicure & Pedicure':'40%','Makeup':'60%','Skincare':'60%','Other':'60%'};
+    content = `
+    <!-- Total revenue card -->
+    <div class="card card-gold" style="padding:16px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><p style="font-size:11px;color:var(--muted);margin-bottom:2px;">Total Revenue</p>
+        <p style="font-size:28px;font-weight:900;color:var(--gold);">KES ${fmt(revenue)}</p></div>
+        <div style="text-align:right;">
+          <p style="font-size:11px;color:var(--muted);margin-bottom:2px;">Commission Rates</p>
+          <p style="font-size:11px;color:var(--text);">✂️ Hair: <strong>60%</strong></p>
+          <p style="font-size:11px;color:var(--text);">💅 Nails: <strong>40%</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-worker breakdown -->
+    <p style="font-size:13px;font-weight:800;margin-bottom:12px;">Workers Earnings Breakdown</p>
+    ${workers.map(w=>{
+      const earn = getWorkerEarnings(w.id);
+      const nextSun = getNextSunday();
+      const daysLeft = Math.ceil((nextSun-new Date())/(1000*60*60*24));
+      return `
+      <div class="card" style="margin-bottom:14px;overflow:hidden;">
+        <div style="padding:14px 16px;background:linear-gradient(135deg,rgba(124,58,237,.1),transparent);border-bottom:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <div class="avatar" style="width:38px;height:38px;font-size:13px;background:${avatarColor(w.name)};">${initials(w.name)}</div>
+              <div><p style="font-weight:700;font-size:14px;">${w.name}</p>
+              <p style="font-size:11px;color:var(--muted);">📱 ${w.phone}</p></div>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="openPayWorker('${w.id}')">💸 Pay</button>
+          </div>
+          <!-- Time breakdown -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+            ${[['Today',earn.todayAmt],['This Week',earn.weekAmt],['This Month',earn.monthAmt]].map(([l,v])=>`
+            <div style="background:var(--bg3);border-radius:8px;padding:8px;text-align:center;border:1px solid var(--border);">
+              <p style="font-size:9px;color:var(--muted);margin-bottom:2px;">${l}</p>
+              <p style="font-size:13px;font-weight:800;color:var(--gold);">KES ${fmt(v)}</p>
+            </div>`).join('')}
+          </div>
+          <!-- Unpaid this week -->
+          <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+            <div><p style="font-size:11px;color:var(--gold);font-weight:700;">Unpaid this week</p>
+            <p style="font-size:11px;color:var(--muted);">Payday Sun · ${daysLeft}d away</p></div>
+            <p style="font-size:18px;font-weight:900;color:var(--gold);">KES ${fmt(earn.current)}</p>
+          </div>
+        </div>
+        <!-- Per-service breakdown -->
+        ${Object.keys(earn.breakdown).length?`
+        <div style="padding:12px 16px;">
+          <p style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;">Per Category Earnings</p>
+          ${Object.entries(earn.breakdown).map(([cat,data])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);">
+            <div><p style="font-size:12px;font-weight:600;">${catIcon(cat)} ${cat}</p>
+            <p style="font-size:10px;color:var(--muted);">${data.count} job${data.count!==1?'s':''} · ${catRates[cat]||'60%'} commission</p></div>
+            <p style="font-size:13px;font-weight:800;color:var(--green);">KES ${fmt(data.comm)}</p>
+          </div>`).join('')}
+        </div>`:''}
+        <!-- Payment history -->
+        ${earn.paid.length?`
+        <div style="padding:0 16px 12px;">
+          <p style="font-size:11px;font-weight:700;color:var(--muted);margin:10px 0 8px;text-transform:uppercase;">Payment History</p>
+          ${earn.paid.map(p=>`
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
+            <div><p style="font-size:11px;color:var(--muted);">${p.method} · ${new Date(p.paidAt||p.createdAt).toLocaleDateString()}</p>
+            ${p.period?`<p style="font-size:10px;color:var(--dim);">${p.period}</p>`:''}
+            ${p.note?`<p style="font-size:10px;color:var(--dim);">${p.note}</p>`:''}
+            </div>
+            <p style="font-size:13px;font-weight:700;color:var(--green);">KES ${fmt(p.amount)}</p>
+          </div>`).join('')}
+        </div>`:''}
+      </div>`;
+    }).join('')||`<div class="card" style="padding:40px;text-align:center;"><p style="color:var(--muted);">No workers yet</p></div>`}`;
+  }
+
+  const TABS = [
+    {id:'bookings',  icon:'📋', label:'Bookings'},
+    {id:'workers',   icon:'⚡', label:'Workers'},
+    {id:'clients',   icon:'🏠', label:'Clients'},
+    {id:'services',  icon:'✂️', label:'Services'},
+    {id:'disputes',  icon:'⚖️', label:'Disputes'},
+    {id:'chats',     icon:'💬', label:'Chats'},
+    {id:'payments',  icon:'💸', label:'Payments'},
+  ];
+
+  return `
+  <div style="min-height:100vh;background:var(--bg);font-family:'Sora',sans-serif;color:var(--text);">
+    <!-- Admin header -->
+    <div style="background:linear-gradient(135deg,#1a0a2e,#0d0a1a);padding:20px 20px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <p style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Admin Panel</p>
+          <h2 class="display" style="font-size:20px;font-weight:700;">WorkTap Control 👑</h2>
+        </div>
+        <button onclick="APP.user=null;go('splash')" style="background:rgba(255,255,255,.08);border:none;border-radius:8px;padding:8px 14px;color:var(--muted);font-size:12px;cursor:pointer;font-family:'Sora',sans-serif;">Exit</button>
+      </div>
+      <!-- Quick stats -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="badge badge-gold">⏳ ${pending.length} pending</span>
+        <span class="badge badge-green">⚡ ${workers.filter(w=>w.isAvailable).length}/${workers.length} available</span>
+        <span class="badge badge-purple">💰 KES ${fmt(revenue)} earned</span>
+        ${disputes.filter(d=>d.status==='Open').length?`<span class="badge badge-red">⚖️ ${disputes.filter(d=>d.status==='Open').length} disputes</span>`:''}
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex;background:var(--bg2);overflow-x:auto;border-bottom:1px solid var(--border);">
+      ${TABS.map(t=>`
+      <button onclick="APP.adminTab='${t.id}';APP.chatWith=null;render();" style="flex-shrink:0;border:none;background:none;cursor:pointer;padding:12px 14px;font-size:11px;font-weight:700;font-family:'Sora',sans-serif;color:${tab===t.id?'var(--pink)':'var(--muted)'};border-bottom:2px solid ${tab===t.id?'var(--pink)':'transparent'};white-space:nowrap;">
+        ${t.icon} ${t.label}
+      </button>`).join('')}
+    </div>
+
+    <!-- Content -->
+    <div style="padding:16px 16px 60px;" class="fu">
+      ${content}
+    </div>
+  </div>`;
+}
+
+// ── UTILS ─────────────────────────────────────────────
+function greeting() {
+  const h = new Date().getHours();
+  return h<12?'morning':h<17?'afternoon':'evening';
+}
+function catIcon(cat) {
+  const m = {'Hair — Adults':'💇‍♀️','Hair — Kids':'👧','Nails':'💅','Manicure & Pedicure':'🦶','Makeup':'💄','Skincare':'✨','Other':'⚡'};
+  return m[cat]||'🔧';
+}
+function hasUnreadMessages() {
+  return DB.messages.some(m=>m.to===APP.user?.id&&m.from!==APP.user?.id);
+}
+function removeService(id) {
+  if(!confirm('Remove this service?')) return;
+  DB.saveServices(DB.services.filter(s=>s.id!==id));
+  toast('Service removed','warn');
+  render();
+}
+function editServicePrice(id, newPrice) {
+  const price = parseFloat(newPrice);
+  if(isNaN(price)||price<0) { toast('Enter a valid price','warn'); return; }
+  const svcs = DB.services.map(s=>s.id===id?{...s,price}:s);
+  DB.saveServices(svcs);
+  toast('Price updated ✓','success');
+}
+function openAssign(bookingId) {
+  APP._assignBkId = bookingId;
+  // Use setTimeout so modal is in DOM before we try to access it
+  setTimeout(()=>{
+    const bk  = DB.bookings.find(b=>b.id===bookingId);
+    const info = document.getElementById('assign-info');
+    const sel  = document.getElementById('assign-worker-sel');
+    if(info && bk) info.textContent = `${bookingId} — ${bk.clientName} — ${(bk.services||[]).map(s=>s.name).join(', ')}`;
+    if(sel) {
+      const workers = DB.users.filter(u=>u.role==='Worker'&&!u.deactivated);
+      sel.innerHTML = '<option value="">— Choose worker —</option>' +
+        workers.map(w=>`<option value="${w.id}|${w.name}|${w.phone}">${w.name} (${w.isAvailable?'✅ Available':'🔴 Unavailable'})</option>`).join('');
+    }
+  }, 50);
+  openModal('modal-assign');
+}
+
+// ── NAV BARS ──────────────────────────────────────────
+function renderBottomNav(active) {
+  const items = [
+    {id:'home',     icon:'🏠', label:'Home'},
+    {id:'bookings', icon:'📋', label:'Bookings'},
+    {id:'chat',     icon:'💬', label:'Chat'},
+    {id:'profile',  icon:'👤', label:'Profile'},
+  ];
+  return `
+  <nav class="bnav">
+    ${items.map(i=>`
+    <button class="nav-btn ${active===i.id?'on':''}" onclick="setTab('${i.id}')">
+      <span class="ni">${i.icon}</span>
+      <span class="nl">${i.label}</span>
+      ${active===i.id?'<div class="nav-dot"></div>':''}
+    </button>`).join('')}
+  </nav>`;
+}
+function renderWorkerNav(active) {
+  const items = [
+    {id:'home',    icon:'🌟', label:'Home',    screen:'worker_home'},
+    {id:'jobs',    icon:'📋', label:'My Jobs',  screen:'worker_jobs'},
+    {id:'chat',    icon:'💬', label:'Chat',     screen:'worker_chat'},
+    {id:'profile', icon:'👤', label:'Profile',  screen:'worker_profile'},
+  ];
+  return `
+  <nav class="bnav">
+    ${items.map(i=>`
+    <button class="nav-btn ${active===i.id?'on':''}" onclick="go('${i.screen}')">
+      <span class="ni">${i.icon}</span>
+      <span class="nl">${i.label}</span>
+      ${active===i.id?'<div class="nav-dot"></div>':''}
+    </button>`).join('')}
+  </nav>`;
+}
+
+// ── WORKER JOBS SCREEN ────────────────────────────────
+function screenWorkerJobs() {
+  const myBks = DB.bookings.filter(b=>b.workerId===APP.user.id).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  return `
+  <div class="screen fu">
+    <div class="sticky-hdr" style="padding:18px 20px;">
+      <h2 class="display" style="font-size:20px;font-weight:700;">My Jobs</h2>
+    </div>
+    <div class="page">
+      <div style="padding:16px 20px;">
+        ${!myBks.length?`
+        <div class="card" style="padding:48px;text-align:center;">
+          <p style="font-size:48px;margin-bottom:12px;">📭</p>
+          <p style="color:var(--muted);">No jobs yet. Grab one from the home screen!</p>
+        </div>`:
+        myBks.map(b=>`
+        <div class="card" style="margin-bottom:12px;overflow:hidden;">
+          <div style="padding:14px 16px 10px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <p style="font-weight:700;font-size:14px;">${b.id}</p>
+              ${statusBadge(b.status)}
+            </div>
+            <p style="font-size:12px;color:var(--muted);">${b.clientName} · 📅 ${b.date||'TBD'}</p>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">📍 ${b.address}</p>
+            <p style="font-size:14px;font-weight:800;color:var(--gold);margin-top:6px;">KES ${fmt(workerCommission(b))}</p>
+          </div>
+          ${b.status==='In Progress'?`
+          <div style="border-top:1px solid var(--border);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-gold btn-sm" onclick="sendOnMyWay()">🚀 On My Way</button>
+            <button class="btn btn-ghost btn-sm" onclick="openModal('modal-late')">⏰ Running Late</button>
+            <button class="btn btn-success btn-sm" onclick="markJobComplete('${b.id}')">✅ Complete</button>
+            <button class="btn btn-danger btn-sm" onclick="openDispute('${b.id}')">⚖️ Dispute</button>
+          </div>`:''}
+        </div>`).join('')}
+      </div>
+    </div>
+    ${renderWorkerNav('jobs')}
+  </div>`;
+}
+
+function screenWorkerChat() {
+  const chats = getMyChats();
+  const cw = APP.chatWith;
+  if(cw) {
+    return `
+    <div style="display:flex;flex-direction:column;height:100vh;background:var(--bg);">
+      <div class="sticky-hdr" style="padding:14px 16px;display:flex;align-items:center;gap:12px;">
+        <button onclick="APP.chatWith=null;go('worker_chat');" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;">←</button>
+        <div class="avatar" style="width:38px;height:38px;font-size:13px;background:${avatarColor(cw.name)};">${initials(cw.name)}</div>
+        <div><p style="font-weight:700;font-size:14px;">${cw.name}</p><p style="font-size:11px;color:var(--green);">🟢 Active</p></div>
+      </div>
+      <div id="chat-area" style="flex:1;overflow-y:auto;padding:16px 16px 80px;"></div>
+      <div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;background:rgba(19,15,36,.95);border-top:1px solid var(--border);padding:12px 16px;display:flex;gap:10px;">
+        <input id="chat-inp" class="inp" placeholder="Type a message…" style="flex:1;border-radius:24px;padding:10px 16px;" onkeydown="if(event.key==='Enter')sendMessage('${cw.id}','${cw.name}')"/>
+        <button onclick="sendMessage('${cw.id}','${cw.name}')" class="btn btn-primary" style="width:44px;height:44px;border-radius:50%;padding:0;">➤</button>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="screen fu">
+    <div class="sticky-hdr" style="padding:18px 20px;"><h2 class="display" style="font-size:20px;font-weight:700;">Messages</h2></div>
+    <div class="page"><div style="padding:16px 20px;">
+      <!-- Admin always first -->
+      ${(()=>{
+        const adminUnread = DB.messages.filter(m=>m.from==='admin'&&m.to===APP.user.id&&!(m.readBy||[]).includes(APP.user.id)).length;
+        const adminLast   = DB.messages.filter(m=>(m.from==='admin'&&m.to===APP.user.id)||(m.from===APP.user.id&&m.to==='admin')).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))[0];
+        return `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;cursor:pointer;align-items:center;${adminUnread?'border-color:var(--purple);':''}"
+          onclick="APP.chatWith={id:'admin',name:'Admin (Maureen)'};go('worker_chat');">
+          <div style="position:relative;">
+            <div class="avatar" style="width:46px;height:46px;font-size:18px;background:linear-gradient(135deg,#5b21b6,#7c3aed);">👑</div>
+            ${adminUnread?`<span style="position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--purple);border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff;">${adminUnread}</span>`:''}
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;">
+              <p style="font-weight:${adminUnread?800:700};font-size:14px;">Admin (Maureen)</p>
+              ${adminLast?`<p style="font-size:10px;color:var(--muted);">${timeAgo(adminLast.createdAt)}</p>`:''}
+            </div>
+            <p style="font-size:12px;color:${adminUnread?'var(--text)':'var(--muted)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${adminLast?(adminLast.text||'').substring(0,40):'Tap to message admin'}</p>
+          </div>
+        </div>`;
+      })()}
+      <!-- Other chats sorted by recency -->
+      ${chats.filter(c=>c.id!=='admin').map(c=>`
+      <div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;cursor:pointer;align-items:center;${c.unread?'border-color:var(--pink);':''}"
+        onclick="APP.chatWith={id:'${c.id}',name:'${c.name}'};go('worker_chat');">
+        <div style="position:relative;">
+          <div class="avatar" style="width:46px;height:46px;font-size:16px;background:${avatarColor(c.name)};">${initials(c.name)}</div>
+          ${c.unread?`<span style="position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--pink);border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#fff;">${c.unread}</span>`:''}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;">
+            <p style="font-weight:${c.unread?800:600};font-size:14px;">${c.name}</p>
+            <p style="font-size:10px;color:var(--muted);flex-shrink:0;">${timeAgo(c.last?.createdAt||isoNow())}</p>
+          </div>
+          <p style="font-size:12px;color:${c.unread?'var(--text)':'var(--muted)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${(c.last?.text||'').substring(0,45)}</p>
+        </div>
+      </div>`).join('')}
+    </div></div>
+    ${renderWorkerNav('chat')}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// 🧠 BRAIN LAB
+// ═══════════════════════════════════════════════════
+const BRAIN_QUESTIONS = {
+  'Hair Knowledge': {
+    icon:'💇',
+    color:'var(--pink)',
+    levels:{
+      Beginner:[
+        {q:'What does a relaxer do to hair?',opts:['Makes it curly','Straightens it chemically','Adds colour','Adds volume'],ans:1},
+        {q:'Which hairstyle uses individual sections of hair braided from root to tip?',opts:['Cornrows','Box braids','Twists','Weave'],ans:1},
+        {q:'What is a "blowout"?',opts:['Cutting hair short','Washing hair','Drying and straightening with heat','Adding extensions'],ans:2},
+        {q:'Knotless braids differ from box braids because they:',opts:['Use more hair','Start without a knot at the root','Are always longer','Need gel'],ans:1},
+        {q:'What does "undo hair" mean in salon terms?',opts:['Cutting off all hair','Carefully removing an existing hairstyle','Adding new extensions','Washing hair'],ans:1},
+      ],
+      Intermediate:[
+        {q:'Keratin treatment primarily helps with:',opts:['Hair growth','Frizz reduction and smoothing','Adding curls','Scalp treatment'],ans:1},
+        {q:'What are Senegalese twists made with?',opts:['Wool','Kanekalon or synthetic braiding hair','Human hair only','Rubber bands'],ans:1},
+        {q:'Fulani braids are characterised by:',opts:['Only cornrows','Cornrows combined with loose hanging braids','Pure box braids','Locs'],ans:1},
+        {q:'A texturizer is different from a relaxer because it:',opts:['Is stronger','Softens curls rather than fully straightening','Changes hair colour','Removes hair'],ans:1},
+        {q:'Locs maintenance typically involves:',opts:['Cutting locs off','Retwisting and palm rolling','Adding weave','Chemical treatment'],ans:1},
+      ],
+      Advanced:[
+        {q:'Which technique involves braiding hair flat against the scalp in rows?',opts:['Box braids','Cornrows','Marley twists','Weave'],ans:1},
+        {q:'Passion twists are known for their:',opts:['Tight rope texture','Wavy boho appearance','Extreme length only','Chemical process'],ans:1},
+        {q:'What is the purpose of edge control gel?',opts:['Deep conditioning','Laying and styling baby hairs and edges','Growing hair faster','Removing colour'],ans:1},
+        {q:'Goddess braids are characterised by:',opts:['Small thin braids','Large, chunky braids close to the scalp','Only coloured hair','Loose ends'],ans:1},
+        {q:'Why should heat protectant be used before blow drying?',opts:['For shine only','To protect hair from heat damage','To speed up drying','For scent'],ans:1},
+      ],
+    }
+  },
+  'Nail Artistry': {
+    icon:'💅',
+    color:'var(--purple)',
+    levels:{
+      Beginner:[
+        {q:'What does gel nail polish require to cure/set?',opts:['Air drying','UV or LED lamp','Hot water','Hairdryer'],ans:1},
+        {q:'What is an acrylic full set?',opts:['Gel overlay only','Artificial nail tips with acrylic powder','Natural nail polish','Chrome powder'],ans:1},
+        {q:'What nail shape has a pointed tip like a blade?',opts:['Square','Coffin','Stiletto','Almond'],ans:2},
+        {q:'What is nail infill?',opts:['Removing nail extensions','Filling in the grown-out gap near the cuticle','Adding chrome powder','Nail art only'],ans:1},
+        {q:'Coffin nails are also known as:',opts:['Stiletto','Ballerina','Almond','Square'],ans:1},
+      ],
+      Intermediate:[
+        {q:'Builder gel is used primarily to:',opts:['Add colour only','Strengthen and extend the natural nail','Remove old gel','Create nail art'],ans:1},
+        {q:'Chrome powder creates what effect?',opts:['Matte finish','Mirror-like reflective finish','Glitter effect','Natural look'],ans:1},
+        {q:'What is the purpose of a base coat?',opts:['Top layer colour','Protects natural nail and helps polish adhere','Removes old polish','Creates nail art'],ans:1},
+        {q:'Gel ombre involves:',opts:['Single colour','Blending two colours into a gradient','Chrome powder only','Rhinestone art'],ans:1},
+        {q:'Nail extensions can be applied using:',opts:['Polish only','Tips or forms with gel or acrylic','Only builder gel','Rhinestones'],ans:1},
+      ],
+      Advanced:[
+        {q:'What is the difference between hard gel and builder gel?',opts:['No difference','Hard gel cannot be soaked off; builder gel often can','Builder gel is stronger','Hard gel is for art only'],ans:1},
+        {q:'Unicorn nails typically feature:',opts:['Plain colours','Holographic, iridescent or fantasy-inspired designs','Only rhinestones','French tips'],ans:1},
+        {q:'Why must acrylic be applied in a ratio of liquid to powder?',opts:['For colour only','Correct ratio ensures proper consistency and durability','It is just tradition','For drying speed only'],ans:1},
+        {q:'What causes lifting in gel or acrylic nails?',opts:['Too much colour','Improper nail prep or oily nail plate','UV lamp issue','Gel brand'],ans:1},
+        {q:'Rhinestones on nails are best secured with:',opts:['Regular polish','Gel top coat or nail glue','Water','Acrylic powder'],ans:1},
+      ],
+    }
+  },
+  'Beauty & Skincare': {
+    icon:'✨',
+    color:'var(--teal)',
+    levels:{
+      Beginner:[
+        {q:'What is the main purpose of a facial?',opts:['Hair removal','Deep cleansing and skin rejuvenation','Nail care','Makeup application'],ans:1},
+        {q:'Which skin type produces excess oil?',opts:['Dry','Normal','Oily','Sensitive'],ans:2},
+        {q:'What does SPF stand for?',opts:['Skin Protection Fluid','Sun Protection Factor','Special Face Product','Skin Pore Filter'],ans:1},
+        {q:'What is a face moisturiser used for?',opts:['Exfoliation','Hydrating and locking in skin moisture','Removing makeup','Sun protection'],ans:1},
+        {q:'Eyebrow threading is a method of:',opts:['Colouring brows','Hair removal using twisted thread','Filling brows with pencil','Tinting brows'],ans:1},
+      ],
+      Intermediate:[
+        {q:'Microdermabrasion works by:',opts:['Chemical peeling','Physically exfoliating the top layer of skin','Laser treatment','Moisturising deeply'],ans:1},
+        {q:'Acne is primarily caused by:',opts:['Only diet','Clogged pores, bacteria and excess sebum','Sun exposure only','Dehydration'],ans:1},
+        {q:'What does skin brightening treatment target?',opts:['Wrinkles only','Uneven skin tone, dark spots and hyperpigmentation','Acne only','Dryness'],ans:1},
+        {q:'Lash extensions are applied:',opts:['On top of existing lashes with glue','Individually bonded to each natural lash','With heat','Using mascara'],ans:1},
+        {q:'An anti-aging facial typically includes ingredients like:',opts:['Strong acids only','Retinol, hyaluronic acid and collagen boosters','Only moisturiser','Vitamin C only'],ans:1},
+      ],
+      Advanced:[
+        {q:'What is the Fitzpatrick scale used for?',opts:['Measuring nail strength','Classifying skin types by response to UV','Grading hair texture','Measuring scalp health'],ans:1},
+        {q:'Hyaluronic acid in skincare primarily acts as a:',opts:['Exfoliant','Humectant that attracts and retains moisture','Sunscreen','Colour corrector'],ans:1},
+        {q:'Chemical exfoliants like AHAs work by:',opts:['Physically scrubbing skin','Dissolving the bonds between dead skin cells','Hydrating the skin','Adding colour'],ans:1},
+        {q:'What skin condition is characterised by patches of lighter skin due to melanin loss?',opts:['Eczema','Vitiligo','Rosacea','Psoriasis'],ans:1},
+        {q:'Brow tinting uses semi-permanent dye to:',opts:['Remove brow hair','Enhance and define brow colour','Shape brows','Fill in sparse areas with pencil'],ans:3},
+      ],
+    }
+  },
+  'Business & Client Care': {
+    icon:'💼',
+    color:'var(--gold)',
+    levels:{
+      Beginner:[
+        {q:'What is the most important thing to do when a client arrives?',opts:['Start work immediately','Greet warmly and confirm their booking details','Ask for payment','Show your phone'],ans:1},
+        {q:'If you are running late, you should:',opts:['Say nothing and arrive late','Notify the client immediately with an estimated time','Cancel without notice','Blame traffic'],ans:1},
+        {q:'A TapStar should always arrive with:',opts:['Only their phone','All tools and supplies needed for the booked service','Just a smile','A friend'],ans:1},
+        {q:'How should you handle a client complaint?',opts:['Ignore it','Listen calmly, apologise and offer a solution','Argue back','Leave immediately'],ans:1},
+        {q:'Personal hygiene for a TapStar includes:',opts:['Only clean uniform','Clean hands, neat appearance, fresh breath and clean tools','Expensive perfume only','Just washing hands'],ans:1},
+      ],
+      Intermediate:[
+        {q:'What is upselling in a beauty service context?',opts:['Reducing price','Suggesting additional services that benefit the client','Rushing a service','Overcharging'],ans:1},
+        {q:'A patch test is important before:',opts:['All hairstyles','Chemical treatments like colouring or relaxing','Every massage','Nail polish'],ans:1},
+        {q:'Client confidentiality means:',opts:['Sharing client stories with others','Keeping all client information and conversations private','Taking photos without permission','Discussing clients openly'],ans:1},
+        {q:'When should you raise a dispute on the WorkTap platform?',opts:['Whenever you want','Only when a genuine issue affects the job or payment','Every booking','Never'],ans:1},
+        {q:'What does a professional portfolio help a TapStar with?',opts:['Getting discounts','Showcasing past work to attract more clients','Reducing taxes','Avoiding bookings'],ans:1},
+      ],
+      Advanced:[
+        {q:'What is the best way to retain a satisfied client?',opts:['Offer the lowest price','Provide consistent quality and follow up after the service','Give free products','Reduce service time'],ans:1},
+        {q:'A no-show policy on WorkTap means:',opts:['Workers can miss bookings freely','Three no-shows result in account suspension','One no-show ends contract','No shows are allowed if traffic'],ans:1},
+        {q:'Professional development for a beauty TapStar includes:',opts:['Only watching videos','Taking certified courses, practising skills and staying updated on trends','Just working more hours','Buying expensive tools'],ans:1},
+        {q:'What should a TapStar do if a client requests a service outside their skill set?',opts:['Attempt it anyway','Politely decline and suggest a more suitable TapStar','Charge extra and try','Ignore the request'],ans:1},
+        {q:'Time management for a TapStar means:',opts:['Working as slowly as possible','Completing each service within the agreed time without rushing quality','Always finishing early','Multitasking every booking'],ans:1},
+      ],
+    }
+  },
+};
+
+// BrainLab State
+let BL = {
+  subject:  null,
+  level:    null,
+  qIndex:   0,
+  score:    0,
+  answered: null,  // null | true | false
+  done:     false,
+  history:  JSON.parse(localStorage.getItem('wt_brain_history')||'[]'),
+  fromScreen: null,
+};
+
+function blSaveHistory(subject, level, score, total) {
+  const h = JSON.parse(localStorage.getItem('wt_brain_history')||'[]');
+  h.unshift({subject, level, score, total, pct:Math.round(score/total*100), date:new Date().toLocaleDateString(), user:APP.user?.name||'Player'});
+  localStorage.setItem('wt_brain_history', JSON.stringify(h.slice(0,50)));
+  BL.history = h;
+}
+
+function blStart(subject, level) {
+  BL.subject  = subject;
+  BL.level    = level;
+  BL.qIndex   = 0;
+  BL.score    = 0;
+  BL.answered = null;
+  BL.done     = false;
+  render();
+}
+
+function blAnswer(idx) {
+  if(BL.answered !== null) return; // already answered
+  const qs   = BRAIN_QUESTIONS[BL.subject].levels[BL.level];
+  const q    = qs[BL.qIndex];
+  const correct = idx === q.ans;
+  BL.answered = correct;
+  if(correct) BL.score++;
+  render();
+}
+
+function blNext() {
+  const qs = BRAIN_QUESTIONS[BL.subject].levels[BL.level];
+  if(BL.qIndex < qs.length - 1) {
+    BL.qIndex++;
+    BL.answered = null;
+    render();
+  } else {
+    BL.done = true;
+    blSaveHistory(BL.subject, BL.level, BL.score, qs.length);
+    render();
+  }
+}
+
+function blBack() {
+  const fromRole = APP.user?.role;
+  BL.subject  = null;
+  BL.level    = null;
+  BL.answered = null;
+  BL.done     = false;
+  if(fromRole === 'Worker') go('brain_lab');
+  else go('brain_lab');
+}
+
+function screenBrainLab() {
+  const u = APP.user;
+  const fromRole = u?.role || 'Client';
+  const backFn = fromRole === 'Worker' ? "go('worker_home')" : "setTab('home')";
+
+  // ── QUIZ IN PROGRESS ───────────────────────────────
+  if(BL.subject && BL.level && !BL.done) {
+    const qs   = BRAIN_QUESTIONS[BL.subject].levels[BL.level];
+    const q    = qs[BL.qIndex];
+    const col  = BRAIN_QUESTIONS[BL.subject].color;
+    const prog = Math.round(((BL.qIndex) / qs.length) * 100);
+
+    return `
+    <div class="screen fu" style="min-height:100vh;">
+      <!-- Header -->
+      <div style="background:linear-gradient(135deg,#0a0c14,#130f24);padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;">
+        <button onclick="if(confirm('Exit quiz? Progress will be lost.'))blBack();" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;">←</button>
+        <div style="flex:1;">
+          <p style="font-size:11px;color:var(--muted);">${BL.subject} · ${BL.level}</p>
+          <p style="font-size:13px;font-weight:700;">Question ${BL.qIndex+1} of ${qs.length}</p>
+        </div>
+        <div style="background:rgba(255,255,255,.08);border-radius:20px;padding:4px 12px;">
+          <p style="font-size:13px;font-weight:800;color:${col};">⭐ ${BL.score}</p>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div style="height:4px;background:var(--border);">
+        <div style="width:${prog}%;height:100%;background:${col};transition:width .4s;"></div>
+      </div>
+
+      <div style="padding:24px 20px 40px;">
+        <!-- Question -->
+        <div class="card" style="padding:24px;margin-bottom:20px;border-color:${col}44;background:rgba(0,0,0,.2);">
+          <p style="font-size:11px;font-weight:700;color:${col};margin-bottom:10px;text-transform:uppercase;letter-spacing:.7px;">Q${BL.qIndex+1}</p>
+          <p style="font-size:17px;font-weight:700;line-height:1.6;">${q.q}</p>
+        </div>
+
+        <!-- Options -->
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+          ${q.opts.map((opt,i)=>{
+            let bg='var(--card)', border='var(--border)', col2='var(--text)', icon='';
+            if(BL.answered !== null) {
+              if(i === q.ans)       { bg='rgba(52,211,153,.15)'; border='var(--green)'; col2='var(--green)'; icon='✓ '; }
+              else if(i === BL._chosen && i !== q.ans) { bg='rgba(248,113,113,.15)'; border='var(--red)'; col2='var(--red)'; icon='✗ '; }
+            }
+            return `<div onclick="BL._chosen=${i};blAnswer(${i});"
+              style="background:${bg};border:1.5px solid ${border};border-radius:var(--r);padding:14px 18px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px;">
+              <span style="width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.06);border:1.5px solid ${border};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;color:${col2};">${['A','B','C','D'][i]}</span>
+              <p style="font-size:14px;font-weight:${BL.answered!==null&&i===q.ans?700:500};color:${col2};">${icon}${opt}</p>
+            </div>`;
+          }).join('')}
+        </div>
+
+        <!-- Feedback + Next -->
+        ${BL.answered !== null ? `
+        <div style="background:${BL.answered?'rgba(52,211,153,.1)':'rgba(248,113,113,.1)'};border:1px solid ${BL.answered?'var(--green)':'var(--red)'};border-radius:var(--r);padding:16px;margin-bottom:16px;text-align:center;">
+          <p style="font-size:22px;margin-bottom:6px;">${BL.answered?'🎉':'💡'}</p>
+          <p style="font-weight:700;font-size:15px;color:${BL.answered?'var(--green)':'var(--red)'};">${BL.answered?'Correct! Well done!':'Not quite — see the correct answer above'}</p>
+        </div>
+        <button onclick="blNext();" class="btn btn-full" style="background:${col};color:#fff;font-size:15px;padding:14px 0;border-radius:var(--r);">
+          ${BL.qIndex < qs.length-1 ? 'Next Question →' : 'See My Results 🏆'}
+        </button>` : ''}
+      </div>
+    </div>`;
+  }
+
+  // ── RESULTS SCREEN ──────────────────────────────────
+  if(BL.done) {
+    const qs    = BRAIN_QUESTIONS[BL.subject].levels[BL.level];
+    const pct   = Math.round(BL.score/qs.length*100);
+    const col   = BRAIN_QUESTIONS[BL.subject].color;
+    const emoji = pct===100?'🏆':pct>=80?'🌟':pct>=60?'😊':pct>=40?'💪':'📚';
+    const msg   = pct===100?'Perfect Score! You are a true expert!':pct>=80?'Excellent! You really know your stuff!':pct>=60?'Good job! Keep practising to master it.':pct>=40?'Not bad! Review the topics and try again.':'Keep learning! Every expert started somewhere.';
+    return `
+    <div class="screen fu" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;">
+      <div style="font-size:72px;margin-bottom:16px;">${emoji}</div>
+      <h2 class="display" style="font-size:28px;font-weight:700;margin-bottom:8px;">${BL.score}/${qs.length}</h2>
+      <p style="font-size:32px;font-weight:900;color:${col};margin-bottom:8px;">${pct}%</p>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:6px;">${BL.subject} · ${BL.level}</p>
+      <p style="font-size:15px;color:var(--text);margin-bottom:28px;line-height:1.6;">${msg}</p>
+      <!-- Stars -->
+      <div style="display:flex;gap:6px;justify-content:center;margin-bottom:28px;">
+        ${[1,2,3,4,5].map(i=>`<span style="font-size:28px;opacity:${i<=Math.round(pct/20)?1:.2};">⭐</span>`).join('')}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:280px;">
+        <button onclick="blStart('${BL.subject}','${BL.level}')" class="btn btn-full" style="background:${col};color:#fff;padding:14px 0;font-size:15px;">🔄 Retry Same Level</button>
+        <button onclick="BL.subject=null;BL.level=null;BL.done=false;render();" class="btn btn-ghost btn-full" style="padding:14px 0;font-size:14px;">Choose Another Subject</button>
+        <button onclick="${backFn}" class="btn btn-full" style="background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--muted);padding:12px 0;font-size:13px;">← Back to App</button>
+      </div>
+    </div>`;
+  }
+
+  // ── SUBJECT SELECTION (or level selection) ──────────
+  const subjectKeys = Object.keys(BRAIN_QUESTIONS);
+  const totalPlayed = BL.history.filter(h=>h.user===u?.name).length;
+  const bestScore   = BL.history.filter(h=>h.user===u?.name).reduce((a,h)=>Math.max(a,h.pct),0);
+
+  if(BL.subject && !BL.level) {
+    // Level selection
+    const sub = BRAIN_QUESTIONS[BL.subject];
+    const col = sub.color;
+    return `
+    <div class="screen fu" style="min-height:100vh;">
+      <div style="background:linear-gradient(135deg,#0a0c14,#130f24);padding:16px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);">
+        <button onclick="BL.subject=null;render();" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;">←</button>
+        <div>
+          <p style="font-size:11px;color:var(--muted);">BrainLab</p>
+          <h3 style="font-size:17px;font-weight:700;">${sub.icon} ${BL.subject}</h3>
+        </div>
+      </div>
+      <div style="padding:24px 20px;">
+        <p style="font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;">Choose your difficulty level. Each level has 5 questions. Try to score 100%!</p>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          ${[['Beginner','🌱','Start here if you are new to the topic','rgba(52,211,153,.12)','var(--green)'],
+             ['Intermediate','⚡','For those with some knowledge','rgba(96,165,250,.12)','var(--blue)'],
+             ['Advanced','🔥','Challenge yourself — expert level','rgba(248,113,113,.12)','var(--red)']].map(([lvl,ic,desc,bg,c])=>`
+          <div onclick="blStart('${BL.subject}','${lvl}')"
+            style="background:${bg};border:1.5px solid ${c}44;border-radius:var(--r);padding:20px;cursor:pointer;display:flex;gap:14px;align-items:center;">
+            <span style="font-size:32px;">${ic}</span>
+            <div style="flex:1;">
+              <p style="font-weight:700;font-size:16px;color:${c};margin-bottom:3px;">${lvl}</p>
+              <p style="font-size:12px;color:var(--muted);">${desc} · 5 Questions</p>
+              ${BL.history.filter(h=>h.user===u?.name&&h.subject===BL.subject&&h.level===lvl).length?
+                `<p style="font-size:11px;color:${c};margin-top:4px;">Best: ${Math.max(...BL.history.filter(h=>h.user===u?.name&&h.subject===BL.subject&&h.level===lvl).map(h=>h.pct))}%</p>`:''}
+            </div>
+            <span style="font-size:20px;color:var(--muted);">›</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ── HOME — Subject Selection ────────────────────────
+  return `
+  <div class="screen fu" style="min-height:100vh;">
+    <!-- Header -->
+    <div style="background:linear-gradient(145deg,#0a1a0f,#0a0c14);padding:28px 20px 24px;border-bottom:1px solid var(--border);">
+      <button onclick="${backFn}" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'Sora',sans-serif;margin-bottom:16px;display:flex;align-items:center;gap:6px;">← Back to App</button>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+        <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#065f46,#34d399);display:flex;align-items:center;justify-content:center;font-size:28px;">🧠</div>
+        <div>
+          <h2 class="display" style="font-size:24px;font-weight:700;margin-bottom:2px;">Brain Lab</h2>
+          <p style="font-size:13px;color:var(--muted);">Test & grow your beauty knowledge</p>
+        </div>
+      </div>
+      <!-- Stats -->
+      <div style="display:flex;gap:10px;">
+        ${[['🎯',totalPlayed,'Quizzes played'],['🏆',bestScore+'%','Best score']].map(([i,v,l])=>`
+        <div style="flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;">
+          <p style="font-size:18px;">${i}</p>
+          <p style="font-size:16px;font-weight:800;color:var(--green);">${v}</p>
+          <p style="font-size:9px;color:var(--muted);text-transform:uppercase;">${l}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div style="padding:20px 20px 40px;">
+      <p style="font-size:13px;font-weight:700;margin-bottom:14px;">Choose a Subject</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px;">
+        ${subjectKeys.map(key=>{
+          const sub    = BRAIN_QUESTIONS[key];
+          const played = BL.history.filter(h=>h.user===u?.name&&h.subject===key).length;
+          const best   = played ? Math.max(...BL.history.filter(h=>h.user===u?.name&&h.subject===key).map(h=>h.pct)) : null;
+          return `
+          <div onclick="BL.subject='${key}';BL.level=null;render();"
+            style="background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:16px 18px;cursor:pointer;display:flex;gap:14px;align-items:center;transition:border-color .15s;"
+            onmouseover="this.style.borderColor='${sub.color}'" onmouseout="this.style.borderColor='var(--border)'">
+            <span style="font-size:34px;">${sub.icon}</span>
+            <div style="flex:1;">
+              <p style="font-weight:700;font-size:15px;margin-bottom:3px;">${key}</p>
+              <p style="font-size:11px;color:var(--muted);">3 levels · 5 questions each</p>
+              ${best!==null?`<p style="font-size:11px;color:${sub.color};margin-top:3px;">Best: ${best}% · Played ${played}×</p>`:'<p style="font-size:11px;color:var(--dim);margin-top:3px;">Not played yet</p>'}
+            </div>
+            <span style="font-size:20px;color:var(--muted);">›</span>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <!-- Recent history -->
+      ${BL.history.filter(h=>h.user===u?.name).length>0?`
+      <p style="font-size:13px;font-weight:700;margin-bottom:12px;">Recent Results</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${BL.history.filter(h=>h.user===u?.name).slice(0,5).map(h=>`
+        <div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <p style="font-size:13px;font-weight:600;">${h.subject} · ${h.level}</p>
+            <p style="font-size:11px;color:var(--muted);">${h.date}</p>
+          </div>
+          <div style="text-align:right;">
+            <p style="font-size:15px;font-weight:900;color:${h.pct>=80?'var(--green)':h.pct>=60?'var(--gold)':'var(--red)'};">${h.pct}%</p>
+            <p style="font-size:10px;color:var(--muted);">${h.score}/${h.total}</p>
+          </div>
+        </div>`).join('')}
+      </div>`:''}
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// MAIN RENDER
+// ═══════════════════════════════════════════════════
+function render() {
+  const root = document.getElementById('root');
+
+  // Handle client tab navigation — only for the 4 main nav tabs, never override sub-screens
+  const clientSubScreens = ['client_checkout', 'brain_lab'];
+  if(APP.user?.role==='Client' && !clientSubScreens.includes(APP.screen)) {
+    const tabMap = {home:'client_home', bookings:'client_bookings', chat:'client_chat', profile:'client_profile'};
+    if(tabMap[APP.tab] && APP.screen !== tabMap[APP.tab]) {
+      APP.screen = tabMap[APP.tab];
+    }
+  }
+
+  const screens = {
+    splash:          screenSplash,
+    register:        screenRegister,
+    login:           screenLogin,
+    client_home:     screenClientHome,
+    client_checkout: screenClientCheckout,
+    client_bookings: screenClientBookings,
+    client_chat:     screenClientChat,
+    client_profile:  screenClientProfile,
+    worker_home:     screenWorkerHome,
+    worker_jobs:     screenWorkerJobs,
+    worker_chat:     screenWorkerChat,
+    worker_profile:  screenWorkerProfile,
+    admin_home:      screenAdminHome,
+    brain_lab:       screenBrainLab,
+  };
+
+  const fn = screens[APP.screen] || screenSplash;
+  root.innerHTML = fn();
+
+  // Post-render hooks
+  if(APP.chatWith && document.getElementById('chat-area')) {
+    markRead(APP.chatWith.id);
+    setTimeout(() => renderChatMessages(APP.chatWith.id, APP.chatWith.name), 50);
+  }
+  // Show floating chat notification for unread messages
+  if(APP.user) setTimeout(mountChatNotif, 100);
+}
+
+// ═══════════════════════════════════════════════════
+// GOOGLE SHEETS SYNC
+// ═══════════════════════════════════════════════════
+async function syncToSheets(type, data) {
+  try {
+    const url = localStorage.getItem('wt_script_url')||'';
+    if(!url) return;
+    await fetch(url,{method:'POST',mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type,data,ts:new Date().toISOString()})});
+  } catch(e){}
+}
+
+// ═══════════════════════════════════════════════════
+// REFRESH (no logout)
+// ═══════════════════════════════════════════════════
+function doRefresh(){
+  const icons=document.querySelectorAll('.ri');
+  icons.forEach(el=>{ el.style.animation='spin .6s ease'; setTimeout(()=>el.style.animation='',600); });
+  setTimeout(()=>render(),300);
+  toast('Refreshed ✓','success');
+}
+
+// ═══════════════════════════════════════════════════
+// SUNDAY PAYDAY
+// ═══════════════════════════════════════════════════
+// Commission rate per service category
+function getCommissionRate(services) {
+  if(!services || !services.length) return 0.6; // default
+  const cats = services.map(s => (s.cat||'').toLowerCase());
+  const hasNails = cats.some(c => c.includes('nail') || c.includes('manicure') || c.includes('pedicure'));
+  const hasHair  = cats.some(c => c.includes('hair') || c.includes('braid') || c.includes('weave') ||
+    c.includes('wig') || c.includes('locs') || c.includes('twist') || c.includes('relaxer') ||
+    c.includes('keratin') || c.includes('blow') || c.includes('colour') || c.includes('pussycat'));
+  // Mixed booking — weighted average based on count
+  if(hasNails && hasHair) {
+    const nailCount = services.filter(s=>(s.cat||'').toLowerCase().includes('nail')||
+      (s.cat||'').toLowerCase().includes('manicure')||(s.cat||'').toLowerCase().includes('pedicure')).length;
+    const hairCount = services.length - nailCount;
+    return ((hairCount*0.6)+(nailCount*0.4)) / services.length;
+  }
+  if(hasNails) return 0.4;
+  return 0.6; // hair or anything else = 60%
+}
+
+function workerCommission(booking) {
+  const rate = getCommissionRate(booking.services);
+  return Math.round((booking.total||0) * rate);
+}
+
+function getLastSunday() {
+  const d=new Date(); d.setDate(d.getDate()-d.getDay()); d.setHours(0,0,0,0); return d;
+}
+function getNextSunday() {
+  const d=new Date(); const day=d.getDay();
+  d.setDate(d.getDate()+(day===0?7:7-day)); d.setHours(0,0,0,0); return d;
+}
+function startOfDay(date)  { const d=new Date(date); d.setHours(0,0,0,0); return d; }
+function startOfWeek()     { return getLastSunday(); }
+function startOfMonth()    { const d=new Date(); d.setDate(1); d.setHours(0,0,0,0); return d; }
+
+function getWorkerEarnings(workerId) {
+  const allDone = DB.bookings.filter(b=>b.workerId===workerId && b.status==='Completed');
+  const lastSun = getLastSunday();
+  const todayStart = startOfDay(new Date());
+  const monthStart = startOfMonth();
+
+  // Unpaid this week (since last Sunday, not yet in a payment record)
+  const paidBkIds = new Set(DB.payments.filter(p=>p.workerId===workerId).flatMap(p=>p.bookingIds||[]));
+  const unpaid    = allDone.filter(b=>new Date(b.completedAt||b.updatedAt)>=lastSun && !paidBkIds.has(b.id));
+  const current   = unpaid.reduce((a,b)=>a+workerCommission(b),0);
+
+  // Breakdowns
+  const today  = allDone.filter(b=>new Date(b.completedAt||b.updatedAt)>=todayStart);
+  const week   = allDone.filter(b=>new Date(b.completedAt||b.updatedAt)>=lastSun);
+  const month  = allDone.filter(b=>new Date(b.completedAt||b.updatedAt)>=monthStart);
+
+  const todayAmt = today.reduce((a,b)=>a+workerCommission(b),0);
+  const weekAmt  = week.reduce((a,b)=>a+workerCommission(b),0);
+  const monthAmt = month.reduce((a,b)=>a+workerCommission(b),0);
+
+  const paid     = DB.payments.filter(p=>p.workerId===workerId);
+  const totalPaid= paid.reduce((a,p)=>a+(p.amount||0),0);
+
+  // Per-service breakdown
+  const breakdown = {};
+  allDone.forEach(b=>{
+    (b.services||[]).forEach(s=>{
+      const cat = s.cat||'Other';
+      if(!breakdown[cat]) breakdown[cat]={count:0,total:0,comm:0};
+      breakdown[cat].count++;
+      breakdown[cat].total += s.price||0;
+      const rate = getCommissionRate([s]);
+      breakdown[cat].comm += Math.round((s.price||0)*rate);
+    });
+  });
+
+  return {current, todayAmt, weekAmt, monthAmt, totalPaid, paid, unpaid, breakdown};
+}
+
+// ═══════════════════════════════════════════════════
+// FIXED ADMIN CONFIRM — posts to ALL workers
+// ═══════════════════════════════════════════════════
+function adminConfirmBooking(bookingId){
+  const bks=DB.bookings;
+  const bk=bks.find(b=>b.id===bookingId);
+  if(!bk)return;
+  // Set status to Open so workers can grab
+  const updated=bks.map(b=>b.id===bookingId?{...b,status:'Open',updatedAt:isoNow()}:b);
+  DB.saveBookings(updated);
+  // Notify client
+  sysMsg(bk.clientId,`✅ Your payment for booking ${bookingId} has been confirmed! A TapStar will be assigned to you shortly.`,bookingId);
+  // Notify ALL workers
+  const workers=DB.users.filter(u=>u.role==='Worker'&&!u.deactivated);
+  workers.forEach(w=>{
+    sysMsg(w.id,`📋 New job available! Booking ${bookingId} — ${(bk.services||[]).map(s=>s.name).join(', ')} — KES ${fmt(workerCommission(bk))} — First come first served! ⚡`,bookingId);
+  });
+  syncToSheets('booking_update',{id:bookingId,status:'Open',timestamp:new Date().toLocaleString()});
+  toast('Payment confirmed! Job posted to all workers ✓','success');
+  render();
+}
+
+// ═══════════════════════════════════════════════════
+// ASSIGN WORKER (admin manual assignment)
+// ═══════════════════════════════════════════════════
+function doAssign(){
+  const val=v('assign-worker-sel');
+  if(!val){toast('Select a worker','warn');return;}
+  const[wId,wName,wPhone]=val.split('|');
+  const bk=DB.bookings.find(b=>b.id===APP._assignBkId);
+  if(!bk)return;
+  const updated=DB.bookings.map(b=>b.id===APP._assignBkId
+    ?{...b,workerId:wId,workerName:wName,workerPhone:wPhone,status:'In Progress',updatedAt:isoNow()}:b);
+  DB.saveBookings(updated);
+  sysMsg(bk.clientId,`🎉 Your TapStar has been assigned!\n\n👤 Name: ${wName}\n📱 Phone: ${wPhone}\n\nPayment confirmed. You can now chat with your TapStar directly in the app.`,APP._assignBkId);
+  sysMsg(wId,`📋 Admin has assigned booking ${APP._assignBkId} to you.\n\n👤 Client: ${bk.clientName}\n📱 Phone: ${bk.clientPhone}\n📍 Location: ${bk.address}\n📅 Date: ${bk.date||'TBD'} ${bk.time||''}\n💰 Your Payout: KES ${fmt(workerCommission(bk))}`,APP._assignBkId);
+  closeModal('modal-assign');
+  syncToSheets('booking_update',{id:APP._assignBkId,status:'In Progress',worker:wName,timestamp:new Date().toLocaleString()});
+  toast(`${wName} assigned ✓`,'success');
+  render();
+}
+
+// ═══════════════════════════════════════════════════
+// PAY WORKER (Sunday payday)
+// ═══════════════════════════════════════════════════
+function openPayWorker(userId){
+  APP._payWorkerId=userId;
+  const u=DB.users.find(x=>x.id===userId);
+  const earn=getWorkerEarnings(userId);
+  const info=document.getElementById('pay-worker-info');
+  if(info&&u) info.innerHTML=`
+    <p style="font-weight:700;font-size:15px;margin-bottom:4px;">${u.name}</p>
+    <p style="font-size:12px;color:var(--muted);">📱 ${u.phone}</p>
+    <p style="font-size:16px;font-weight:800;color:var(--gold);margin-top:10px;">KES ${fmt(earn.current)}</p>
+    <p style="font-size:11px;color:var(--muted);">Unpaid since last Sunday · Payday: ${getNextSunday().toDateString()}</p>`;
+  openModal('modal-pay-worker');
+}
+function processWorkerPay(){
+  const userId=APP._payWorkerId;
+  const u=DB.users.find(x=>x.id===userId);
+  const earn=getWorkerEarnings(userId);
+  const method=v('pay-method'),note=v('pay-note').trim();
+  if(!earn.current){toast('No unpaid earnings this week','warn');return;}
+  const pays=DB.payments;
+  pays.push({id:uid(),workerId:userId,workerName:u?.name,amount:earn.current,method,note,
+    period:`${getLastSunday().toDateString()} – ${new Date().toDateString()}`,paidAt:isoNow()});
+  DB.savePayments(pays);
+  if(u) sysMsg(userId,`💸 Payment of KES ${fmt(earn.current)} processed via ${method}. Thank you for your work this week! 🙏`,'');
+  syncToSheets('payment',{worker:u?.name,phone:u?.phone,amount:earn.current,method,
+    period:`${getLastSunday().toDateString()} – ${new Date().toDateString()}`,timestamp:new Date().toLocaleString()});
+  closeModal('modal-pay-worker');
+  toast(`KES ${fmt(earn.current)} marked as paid for ${u?.name} ✓`,'success');
+  render();
+}
+
+// ═══════════════════════════════════════════════════
+// REFRESH BUTTON COMPONENT
+// ═══════════════════════════════════════════════════
+function refreshBtn(label=''){
+  return `<button class="btn-refresh" onclick="doRefresh()"><span class="ri" style="display:inline-block;">🔄</span>${label?` ${label}`:''}</button>`;
+}
+
+// ═══════════════════════════════════════════════════
+// GOOGLE SHEETS SETUP INSTRUCTIONS (for admin)
+// ═══════════════════════════════════════════════════
+// To connect Google Sheets:
+// 1. Open: https://docs.google.com/spreadsheets/d/1f9WDFtXcXt7y74wFYUtQIu1vMARFR6Du1GLPVlldByM
+// 2. Extensions → Apps Script → paste this code:
+//    function doPost(e){
+//      var data=JSON.parse(e.postData.contents);
+//      var ss=SpreadsheetApp.getActiveSpreadsheet();
+//      var sh=ss.getSheetByName(data.type)||ss.insertSheet(data.type);
+//      var d=data.data; sh.appendRow(Object.values(d));
+//      return ContentService.createTextOutput('OK');
+//    }
+// 3. Deploy → Web App → Anyone can access → Copy URL
+// 4. In app browser console run:
+//    localStorage.setItem('wt_script_url','PASTE_YOUR_URL_HERE')
+
+// ═══════════════════════════════════════════════════
+// PASSWORD SHOW/HIDE + FORGOT HINT
+// ═══════════════════════════════════════════════════
+function togglePassView(inputId, eyeId) {
+  const inp = document.getElementById(inputId);
+  const eye = document.getElementById(eyeId);
+  if(!inp) return;
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  if(eye) eye.textContent = show ? '🙈' : '👁️';
+}
+function showForgotHint() {
+  const phone = v('log-phone').trim().replace(/\s/g,'');
+  if(!phone) { toast('Enter your phone number first','warn'); return; }
+  const user = DB.users.find(u=>u.phone===phone);
+  if(!user) { toast('No account found for this number','error'); return; }
+  // Show hint: first 2 digits + stars + last 2 digits
+  const id = String(user.idNumber||'');
+  const hint = id.length>4
+    ? id.slice(0,2) + '*'.repeat(id.length-4) + id.slice(-2)
+    : id.slice(0,1) + '*'.repeat(Math.max(0,id.length-1));
+  toast(`💡 Your ID hint: ${hint}`, 'info');
+}
+
+// ═══════════════════════════════════════════════════
+// IMPROVED CHAT HELPERS
+// ═══════════════════════════════════════════════════
+function getMyChats() {
+  const myId = APP.user.id;
+  const msgs = DB.messages.filter(m=>m.from===myId||m.to===myId);
+  const map  = {};
+  msgs.forEach(m=>{
+    const other     = m.from===myId ? m.to   : m.from;
+    const otherName = m.from===myId ? (m.toName||other) : m.fromName;
+    if(!map[other]) map[other] = {id:other, name:otherName, last:m, unread:0};
+    else if(new Date(m.createdAt) > new Date(map[other].last.createdAt)) map[other].last = m;
+    if(m.to===myId && !m.readBy?.includes(myId)) map[other].unread++;
+  });
+  // Sort: most recent first
+  return Object.values(map).sort((a,b)=>new Date(b.last.createdAt)-new Date(a.last.createdAt));
+}
+function markRead(otherId) {
+  const myId = APP.user.id;
+  const msgs = DB.messages.map(m=>{
+    if(m.from===otherId && m.to===myId) {
+      const readBy = m.readBy||[];
+      if(!readBy.includes(myId)) return {...m, readBy:[...readBy, myId]};
+    }
+    return m;
+  });
+  DB.saveMessages(msgs);
+}
+function hasUnread() {
+  const myId = APP.user.id;
+  return DB.messages.some(m=>m.to===myId && !(m.readBy||[]).includes(myId));
+}
+
+// Floating new message pop — called after render
+function mountChatNotif() {
+  const existing = document.getElementById('chat-notif-pop');
+  if(existing) existing.remove();
+
+  const myId  = APP.user?.id;
+  if(!myId)   return;
+
+  // Find most recent unread
+  const unread = DB.messages
+    .filter(m=>m.to===myId && !(m.readBy||[]).includes(myId))
+    .sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  if(!unread.length) return;
+
+  // Don't show if we're already in that chat
+  const latest = unread[0];
+  if(APP.chatWith?.id===latest.from) return;
+
+  const sender = latest.fromName || 'WorkTap';
+  const preview= latest.text.length > 38 ? latest.text.substring(0,38)+'…' : latest.text;
+  const chatScreen = APP.user.role==='Worker' ? 'worker_chat' : 'client_chat';
+
+  const pop = document.createElement('div');
+  pop.id = 'chat-notif-pop';
+  pop.style.cssText = `position:fixed;top:16px;left:50%;transform:translateX(-50%);
+    width:90%;max-width:420px;background:linear-gradient(135deg,#261f42,#1c1630);
+    border:1px solid var(--purple);border-radius:14px;padding:12px 16px;
+    z-index:9990;cursor:pointer;box-shadow:0 8px 32px rgba(124,58,237,.4);
+    display:flex;align-items:center;gap:12px;animation:fadeUp .3s ease;`;
+  pop.innerHTML = `
+    <div style="width:36px;height:36px;border-radius:50%;background:${avatarColor(sender)};
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+      font-size:13px;flex-shrink:0;">${initials(sender)}</div>
+    <div style="flex:1;min-width:0;">
+      <p style="margin:0 0 2px;font-weight:700;font-size:13px;color:#fff;">${sender}</p>
+      <p style="margin:0;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${preview}</p>
+    </div>
+    <span style="font-size:18px;color:var(--muted);flex-shrink:0;" onclick="event.stopPropagation();document.getElementById('chat-notif-pop').remove();">×</span>`;
+  pop.addEventListener('click', ()=>{
+    APP.chatWith = {id:latest.from, name:sender};
+    pop.remove();
+    if(APP.user.role==='Admin') { APP.adminTab='chats'; render(); }
+    else if(APP.user.role==='Worker') go('worker_chat');
+    else setTab('chat');
+  });
+  document.body.appendChild(pop);
+  // Auto dismiss after 6 seconds
+  setTimeout(()=>{ if(pop.parentNode) pop.remove(); }, 6000);
+}
+
+// ── START ─────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
+
